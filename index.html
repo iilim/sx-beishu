@@ -1,0 +1,2232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="思修背书">
+<title>思修统考提纲背书小站 · 改前/改后双版对照</title>
+<style>
+  :root {
+    --bg: #f2f6f3;
+    --surface: #ffffff;
+    --surface-2: #f8fbf9;
+    --surface-hover: #edf4ef;
+    --border: #d7e4dc;
+    --border-strong: #b9cfc2;
+    --text: #16261d;
+    --text-2: #3f5247;
+    --muted: #64786d;
+
+    --brand: #14532d;
+    --brand-2: #166534;
+    --brand-accent: #16a34a;
+    --brand-soft: #ecfdf5;
+    --brand-border: #a7f3d0;
+
+    --old-bg: #faf9f5;
+    --old-head: #f4f1e8;
+    --old-border: #e5dec9;
+    --old-tag: #92400e;
+    --old-tag-bg: #fef3c7;
+
+    --new-bg: #f4fbf7;
+    --new-head: #e6f7ee;
+    --new-border: #b7e4ca;
+    --new-tag: #14532d;
+    --new-tag-bg: #dcfce7;
+
+    --ins-bg: #d1fae5;
+    --ins-text: #065f46;
+    --ins-border: #34d399;
+
+    --hot-s: #dc2626;
+    --hot-s-soft: #fef2f2;
+    --hot-s-border: #fecaca;
+    --hot-a: #d97706;
+    --hot-a-soft: #fffbeb;
+    --hot-a-border: #fde68a;
+    --hot-b: #2563eb;
+    --hot-b-soft: #eff6ff;
+    --hot-b-border: #bfdbfe;
+
+    --mask-bg: #d9e6de;
+    --mask-hover: #c5d9cd;
+    --shadow: 0 2px 10px rgba(20, 83, 45, 0.05);
+    --shadow-lg: 0 12px 30px rgba(20, 83, 45, 0.11);
+    --font-size: 15px;
+    --sidebar-w: 276px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0f1412;
+    --surface: #171e1b;
+    --surface-2: #1d2622;
+    --surface-hover: #24302b;
+    --border: #2a3832;
+    --border-strong: #3b4f46;
+    --text: #e6f0ea;
+    --text-2: #b4c7bc;
+    --muted: #82998d;
+
+    --brand: #4ade80;
+    --brand-2: #22c55e;
+    --brand-accent: #22c55e;
+    --brand-soft: rgba(34, 197, 94, 0.12);
+    --brand-border: rgba(74, 222, 128, 0.32);
+
+    --old-bg: #1c1b17;
+    --old-head: #26231a;
+    --old-border: #403824;
+    --old-tag: #fbbf24;
+    --old-tag-bg: rgba(251, 191, 36, 0.14);
+
+    --new-bg: #14211b;
+    --new-head: #192d24;
+    --new-border: #264d3a;
+    --new-tag: #4ade80;
+    --new-tag-bg: rgba(74, 222, 128, 0.15);
+
+    --ins-bg: rgba(52, 211, 153, 0.2);
+    --ins-text: #86efac;
+    --ins-border: rgba(52, 211, 153, 0.45);
+
+    --hot-s: #f87171;
+    --hot-s-soft: rgba(248, 113, 113, 0.13);
+    --hot-s-border: rgba(248, 113, 113, 0.35);
+    --hot-a: #fbbf24;
+    --hot-a-soft: rgba(251, 191, 36, 0.13);
+    --hot-a-border: rgba(251, 191, 36, 0.35);
+    --hot-b: #60a5fa;
+    --hot-b-soft: rgba(96, 165, 250, 0.13);
+    --hot-b-border: rgba(96, 165, 250, 0.35);
+
+    --mask-bg: #2e3d36;
+    --mask-hover: #3a4d44;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 14px 32px rgba(0, 0, 0, 0.5);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: var(--font-size);
+    line-height: 1.72;
+    padding-bottom: env(safe-area-inset-bottom);
+    transition: background 0.2s, color 0.2s;
+  }
+  a { color: var(--brand); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .app { display: flex; min-height: 100vh; }
+
+  /* ===== Sidebar ===== */
+  .sidebar {
+    width: var(--sidebar-w);
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 40;
+    transition: transform 0.25s ease;
+  }
+  .brand {
+    padding: 16px 16px 14px;
+    background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+    color: #fff;
+  }
+  .brand-title {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .brand-sub {
+    font-size: 11.5px;
+    opacity: 0.88;
+    margin-top: 4px;
+    line-height: 1.45;
+  }
+
+  .progress-panel {
+    padding: 11px 15px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+  .progress-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 12.5px;
+    color: var(--text-2);
+    margin-bottom: 5px;
+  }
+  .progress-pct {
+    font-weight: 800;
+    color: var(--brand);
+    font-size: 14px;
+  }
+  .progress-bar {
+    height: 7px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #15803d, #22c55e);
+    border-radius: 99px;
+    width: 0%;
+    transition: width 0.35s ease;
+  }
+  .stat-mini {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 7px;
+  }
+  .timer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .timer-val {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-weight: 700;
+    color: var(--text);
+    font-size: 13px;
+  }
+  .mini-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-2);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .mini-btn:hover { background: var(--surface-hover); color: var(--text); }
+
+  .nav-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 10px;
+  }
+  .nav-sep {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 8px 10px 4px;
+    letter-spacing: 0.4px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
+    color: var(--text-2);
+    padding: 7.5px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    margin-bottom: 2px;
+    transition: all 0.15s;
+    gap: 6px;
+  }
+  .nav-item:hover { background: var(--surface-hover); color: var(--text); }
+  .nav-item.active {
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-weight: 700;
+  }
+  .nav-pill {
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 99px;
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .nav-item.active .nav-pill {
+    background: var(--surface);
+    color: var(--brand);
+    border-color: var(--brand-border);
+  }
+  .nav-pill.done {
+    background: var(--new-tag-bg);
+    color: var(--new-tag);
+    border-color: var(--brand-border);
+  }
+
+  .sidebar-footer {
+    padding: 9px 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 6px;
+    justify-content: space-between;
+  }
+
+  /* ===== Main & Topbar ===== */
+  .main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  }
+  .topbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    justify-content: space-between;
+  }
+  .topbar-row + .topbar-row {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+  .group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .menu-toggle {
+    display: none;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 7px;
+    padding: 5px 10px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .seg {
+    display: inline-flex;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2px;
+  }
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-2);
+    padding: 4.5px 10px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .seg-btn.active {
+    background: var(--brand);
+    color: #fff;
+    box-shadow: 0 1px 4px rgba(20, 83, 45, 0.25);
+  }
+  [data-theme="dark"] .seg-btn.active {
+    color: #0b1911;
+  }
+  .seg-btn:not(.active):hover { color: var(--text); }
+
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-2);
+    padding: 3.5px 10px;
+    border-radius: 99px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .chip:hover { border-color: var(--border-strong); color: var(--text); }
+  .chip.active {
+    background: var(--brand-soft);
+    color: var(--brand);
+    border-color: var(--brand-border);
+    font-weight: 700;
+  }
+
+  .search-box {
+    position: relative;
+    min-width: 175px;
+    flex: 1;
+    max-width: 250px;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 5px 26px 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 12.5px;
+    outline: none;
+  }
+  .search-box input:focus { border-color: var(--brand); background: var(--surface); }
+  .search-clear {
+    position: absolute;
+    right: 6px; top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 14px;
+    display: none;
+  }
+  .search-box input:not(:placeholder-shown) + .search-clear { display: block; }
+
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-2);
+    border-radius: 7px;
+    padding: 4.5px 9px;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .icon-btn:hover { background: var(--surface-hover); color: var(--text); }
+
+  /* ===== Content Container ===== */
+  .content {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 18px 22px 64px;
+  }
+
+  /* Hero Banner */
+  .hero {
+    background: linear-gradient(135deg, var(--brand-soft) 0%, var(--surface) 100%);
+    border: 1px solid var(--brand-border);
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .hero h1 {
+    margin: 0 0 6px;
+    font-size: 1.32em;
+    color: var(--brand);
+    line-height: 1.35;
+  }
+  .hero-desc {
+    margin: 0;
+    font-size: 0.9em;
+    color: var(--text-2);
+    line-height: 1.65;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .stat-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    color: var(--text-2);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .stat-pill b { color: var(--brand); font-size: 14px; }
+
+  .chapter-banner {
+    margin: 24px 0 12px;
+    padding: 10px 15px;
+    background: var(--brand-soft);
+    border-left: 4px solid var(--brand);
+    border-radius: 0 10px 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    scroll-margin-top: 118px;
+  }
+  .chapter-banner h2 {
+    margin: 0;
+    font-size: 1.15em;
+    color: var(--brand);
+  }
+  .chapter-count {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  /* ===== Knowledge Card ===== */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--border-strong);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    scroll-margin-top: 118px;
+  }
+  .card.hot-S { border-left-color: var(--hot-s); }
+  .card.hot-A { border-left-color: var(--hot-a); }
+  .card.hot-B { border-left-color: var(--hot-b); }
+  .card.mastered { border-left-color: var(--brand-accent); }
+  .card.mastered .card-head { background: var(--new-head); }
+
+  .card-head {
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .card-head:hover { background: var(--surface-hover); }
+  .card.collapsed .card-head { border-bottom: none; background: var(--surface); }
+  .card.collapsed.mastered .card-head { background: var(--new-bg); }
+  .card-chevron {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--brand);
+    font-size: 13px;
+    font-weight: 800;
+    flex-shrink: 0;
+    transition: transform 0.18s ease, background 0.15s;
+  }
+  .card:not(.collapsed) .card-chevron {
+    transform: rotate(90deg);
+    background: var(--brand-soft);
+    border-color: var(--brand-border);
+  }
+  .card-meta-wrap { min-width: 0; flex: 1; }
+  .card-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .card-title {
+    font-size: 1.06em;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .card-why {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1.5px 8px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+  .badge-S { background: var(--hot-s-soft); color: var(--hot-s); border: 1px solid var(--hot-s-border); }
+  .badge-A { background: var(--hot-a-soft); color: var(--hot-a); border: 1px solid var(--hot-a-border); }
+  .badge-B { background: var(--hot-b-soft); color: var(--hot-b); border: 1px solid var(--hot-b-border); }
+  .badge-rev { background: var(--old-tag-bg); color: var(--old-tag); border: 1px solid var(--old-border); }
+  .badge-ok { background: var(--new-tag-bg); color: var(--new-tag); border: 1px solid var(--brand-border); }
+
+  .card-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .act-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-2);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .act-btn:hover { background: var(--surface-hover); color: var(--text); }
+  .act-btn.active-star {
+    background: var(--hot-a-soft);
+    color: var(--hot-a);
+    border-color: var(--hot-a-border);
+    font-weight: 700;
+  }
+  .act-btn.active-done {
+    background: var(--new-tag-bg);
+    color: var(--new-tag);
+    border-color: var(--brand-border);
+    font-weight: 700;
+  }
+
+  .card-body {
+    padding: 14px 16px 15px;
+  }
+  .card.collapsed .card-body,
+  .card.collapsed .card-foot { display: none; }
+
+  /* Revision Reason Strip */
+  .rev-reason {
+    background: var(--old-bg);
+    border: 1px solid var(--old-border);
+    border-left: 3.5px solid var(--old-tag);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    font-size: 0.89em;
+    color: var(--text-2);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .rev-reason strong { color: var(--old-tag); }
+
+  /* Side-by-side Diff Grid */
+  .diff-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .diff-grid.single-col {
+    grid-template-columns: 1fr;
+  }
+  .pane {
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .pane-old {
+    background: var(--old-bg);
+    border-color: var(--old-border);
+  }
+  .pane-new {
+    background: var(--new-bg);
+    border-color: var(--new-border);
+  }
+  .pane-same {
+    background: var(--surface-2);
+    border-color: var(--border);
+  }
+  .pane-head {
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid transparent;
+  }
+  .pane-old .pane-head {
+    background: var(--old-head);
+    color: var(--old-tag);
+    border-bottom-color: var(--old-border);
+  }
+  .pane-new .pane-head {
+    background: var(--new-head);
+    color: var(--new-tag);
+    border-bottom-color: var(--new-border);
+  }
+  .pane-body {
+    padding: 10px 14px 12px;
+    flex: 1;
+  }
+  .pane-body ul, .pane-body ol {
+    margin: 4px 0 6px;
+    padding-left: 19px;
+  }
+  .pane-body li { margin: 5px 0; }
+  .pane-body p { margin: 5px 0 7px; }
+  .pane-body b, .pane-body strong {
+    color: var(--brand);
+    font-weight: 700;
+  }
+  .pane-old .pane-body b, .pane-old .pane-body strong {
+    color: var(--text);
+  }
+
+  /* Added/Corrected Highlight */
+  ins {
+    text-decoration: none;
+    background: var(--ins-bg);
+    color: var(--ins-text);
+    padding: 0 3px;
+    border-radius: 4px;
+    border-bottom: 1.5px solid var(--ins-border);
+  }
+  ins b, ins strong {
+    color: var(--ins-text) !important;
+  }
+
+  .hint-box {
+    margin-top: 8px;
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-size: 0.88em;
+    line-height: 1.55;
+  }
+  .hint-exam {
+    background: var(--hot-a-soft);
+    border-left: 3px solid var(--hot-a);
+    color: var(--text-2);
+  }
+  .hint-norm {
+    background: var(--hot-b-soft);
+    border-left: 3px solid var(--hot-b);
+    color: var(--text-2);
+  }
+
+  /* Inline collapsible for Focus/Orig single-pane modes */
+  details.peek-box {
+    margin-top: 10px;
+    border: 1px dashed var(--border-strong);
+    border-radius: 8px;
+    padding: 6px 10px;
+    background: var(--surface);
+  }
+  details.peek-box summary {
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    user-select: none;
+  }
+  details.peek-box[open] summary {
+    margin-bottom: 8px;
+    color: var(--text-2);
+  }
+
+  /* Cloze Masking */
+  .cloze-on b, .cloze-on strong {
+    background: var(--mask-bg) !important;
+    color: transparent !important;
+    border-radius: 4px;
+    padding: 0 4px;
+    border-bottom: 1.5px dashed var(--brand);
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s ease;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .cloze-on b:hover, .cloze-on strong:hover { background: var(--mask-hover) !important; }
+  .cloze-on b.revealed, .cloze-on strong.revealed {
+    background: var(--brand-soft) !important;
+    color: var(--brand) !important;
+    border-bottom: 1.5px solid var(--brand-border);
+    user-select: text;
+  }
+
+  .card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 15px;
+    border-top: 1px dashed var(--border);
+    background: var(--surface-2);
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .card-foot .btn-card-reveal { display: none; }
+  .cloze-active .card-foot .btn-card-reveal { display: inline-block; }
+  .foot-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-2);
+    border-radius: 7px;
+    padding: 5px 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .foot-btn:hover { background: var(--surface-hover); color: var(--text); }
+  .foot-btn.primary {
+    background: var(--brand-soft);
+    color: var(--brand);
+    border-color: var(--brand-border);
+  }
+  .foot-btn.active-star {
+    background: var(--hot-a-soft);
+    color: var(--hot-a);
+    border-color: var(--hot-a-border);
+  }
+  .foot-btn.active-done {
+    background: var(--new-tag-bg);
+    color: var(--new-tag);
+    border-color: var(--brand-border);
+  }
+
+  .mobile-filter-toggle {
+    display: none;
+  }
+  .toolbar-action-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 7px;
+    padding: 5px 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .toolbar-action-btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+  .toolbar-action-btn.active {
+    background: var(--brand);
+    color: #fff;
+    border-color: var(--brand);
+  }
+  [data-theme="dark"] .toolbar-action-btn.active { color: #0b1911; }
+
+  /* Tables & Exam Notes */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 15px;
+    box-shadow: var(--shadow);
+  }
+  .info-card h3 {
+    margin: 0 0 8px;
+    font-size: 1em;
+    color: var(--brand);
+  }
+  .info-card ul { margin: 0; padding-left: 18px; }
+  .info-card li { margin: 4px 0; font-size: 0.93em; }
+
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin: 10px 0 16px;
+    font-size: 0.9em;
+  }
+  table.data-table th {
+    background: var(--brand);
+    color: #fff;
+    text-align: left;
+    padding: 9px 11px;
+    font-weight: 700;
+  }
+  [data-theme="dark"] table.data-table th { color: #0b1911; }
+  table.data-table td {
+    padding: 8px 11px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table.data-table tr.row-added {
+    background: var(--new-bg);
+  }
+  table.data-table tr:hover td { background: var(--surface-hover); }
+
+  /* Quick Cards Grid */
+  .quick-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  /* Flashcard Mode */
+  .view-panel { display: none; }
+  .view-panel.active { display: block; }
+
+  .fc-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 12px 15px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+  }
+  .flashcard {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+  .fc-top {
+    padding: 12px 18px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .fc-path { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .fc-stage {
+    padding: 28px 24px;
+    min-height: 290px;
+    cursor: pointer;
+  }
+  .fc-prompt {
+    font-size: 1.35em;
+    font-weight: 800;
+    color: var(--brand);
+    text-align: center;
+    margin: 26px 0 10px;
+  }
+  .fc-why {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.92em;
+    margin-bottom: 16px;
+  }
+  .fc-hint {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9em;
+    margin-top: 26px;
+  }
+  .fc-answer { display: none; margin-top: 14px; }
+  .flashcard.flipped .fc-stage { cursor: default; padding-top: 18px; }
+  .flashcard.flipped .fc-prompt { font-size: 1.15em; margin: 0 0 6px; text-align: left; }
+  .flashcard.flipped .fc-why { text-align: left; margin-bottom: 12px; }
+  .flashcard.flipped .fc-hint { display: none; }
+  .flashcard.flipped .fc-answer { display: block; }
+
+  .fc-bottom {
+    padding: 12px 18px;
+    background: var(--surface-2);
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .rate-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .rate-btn:hover { transform: translateY(-1px); }
+  .rate-flip { background: var(--brand); color: #fff; border-color: var(--brand); }
+  [data-theme="dark"] .rate-flip { color: #0b1911; }
+  .rate-again { background: var(--hot-s-soft); color: var(--hot-s); border-color: var(--hot-s-border); }
+  .rate-hard { background: var(--hot-a-soft); color: var(--hot-a); border-color: var(--hot-a-border); }
+  .rate-good { background: var(--new-tag-bg); color: var(--new-tag); border-color: var(--brand-border); }
+
+  .empty-state {
+    text-align: center;
+    padding: 46px 20px;
+    background: var(--surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: 12px;
+    color: var(--muted);
+  }
+  kbd {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 11.5px;
+    font-family: ui-monospace, Consolas, monospace;
+  }
+
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 35;
+  }
+  .overlay.show { display: block; }
+
+  @media (max-width: 980px) {
+    .diff-grid { grid-template-columns: 1fr; }
+    .info-grid, .quick-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 860px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .main { margin-left: 0; }
+    .menu-toggle { display: inline-block; }
+    .mobile-filter-toggle { display: inline-block; }
+    .content { padding: 12px 10px 64px; }
+    .topbar { padding: 8px 10px; }
+    .topbar-row { gap: 6px; }
+    .topbar-row.collapsible-row { display: none; }
+    .topbar-row.collapsible-row.open { display: flex; }
+    .desktop-only { display: none !important; }
+    .search-box { max-width: none; min-width: 100%; }
+    .card-head { padding: 12px 12px; }
+    .card-actions .act-btn { padding: 5px 8px; font-size: 12px; }
+    .card-actions .btn-fold { display: none; }
+    .card-body { padding: 12px; }
+    .foot-btn { padding: 7px 10px; font-size: 13px; }
+    .seg-btn { padding: 5px 8px; font-size: 12px; }
+    .toolbar-action-btn { padding: 5px 8px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="overlay" id="overlay"></div>
+<div class="app">
+  <!-- ===== 左侧栏 ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-title">📘 思修统考背书小站</div>
+      <div class="brand-sub">抓取自 sx-review · 参照2023版背诵提纲修正<br/>支持改前/改后透明对照与挖空抽背</div>
+    </div>
+
+    <div class="progress-panel">
+      <div class="progress-row">
+        <span>核心考点背诵进度</span>
+        <span class="progress-pct" id="progressPct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="stat-mini">
+        <span id="statMastered">已背熟 0 / 44</span>
+        <span id="statRevised">含修正 0 处</span>
+      </div>
+      <div class="timer-row">
+        <span>⏱ 专注计时 <span class="timer-val" id="timerDisplay">00:00</span></span>
+        <div class="group">
+          <button class="mini-btn" id="timerToggle">开始</button>
+          <button class="mini-btn" id="timerReset">重置</button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="nav-list" id="navList"></nav>
+
+    <div class="sidebar-footer">
+      <button class="mini-btn" id="btnBackTop">↑ 顶部</button>
+      <button class="mini-btn" id="btnResetProgress">重置背诵进度</button>
+    </div>
+  </aside>
+
+  <!-- ===== 主区域 ===== -->
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="group">
+          <button class="menu-toggle" id="menuToggle">☰ 目录</button>
+          <div class="seg" id="viewSeg">
+            <button class="seg-btn active" data-view="reading">📖 提纲</button>
+            <button class="seg-btn" data-view="flashcard">🃏 闪卡</button>
+            <button class="seg-btn" data-view="difflog">📊 修正表</button>
+          </div>
+
+          <div class="seg" id="diffSeg" title="切换改前（原网页）与改后（修正版）的展示方式">
+            <button class="seg-btn active" data-diff="both">🔀 改前/改后</button>
+            <button class="seg-btn" data-diff="revised">✅ 改后</button>
+            <button class="seg-btn" data-diff="original">📄 改前</button>
+          </div>
+        </div>
+
+        <div class="group">
+          <button class="toolbar-action-btn" id="btnExpandAll" title="展开当前列表中的全部题目">📂 全部展开</button>
+          <button class="toolbar-action-btn" id="btnCollapseAll" title="收起全部题目，逐题点击自测">📁 全部收起</button>
+          <button class="toolbar-action-btn" id="btnClozeToggle" title="开启后将加粗采分点变成灰色遮罩，点击逐个揭晓">🎭 挖空：关</button>
+          <button class="toolbar-action-btn" id="btnToggleAllMask" style="display:none;">👁 全揭晓</button>
+          <button class="toolbar-action-btn mobile-filter-toggle" id="mobileFilterToggle">🎛 筛选/搜索</button>
+          <button class="icon-btn desktop-only" id="btnFontDown" title="缩小字体">A-</button>
+          <button class="icon-btn desktop-only" id="btnFontUp" title="放大字体">A+</button>
+          <button class="icon-btn" id="btnTheme" title="切换明暗主题">🌙</button>
+        </div>
+      </div>
+
+      <div class="topbar-row collapsible-row" id="readingControlRow">
+        <div class="group" id="filterChips">
+          <button class="chip active" data-filter="all">全部</button>
+          <button class="chip" data-filter="S">🔥 热度 S</button>
+          <button class="chip" data-filter="A">⚡ 热度 A</button>
+          <button class="chip" data-filter="B">📌 热度 B</button>
+          <button class="chip" data-filter="revised">✏️ 有修改</button>
+          <button class="chip" data-filter="unmastered">📖 未背熟</button>
+          <button class="chip" data-filter="bookmarked">⭐ 难点</button>
+        </div>
+
+        <div class="group" style="flex:1;justify-content:flex-end;">
+          <div class="search-box">
+            <input type="text" id="searchInput" placeholder="搜索考点/关键词 (按 / )">
+            <button class="search-clear" id="searchClear" title="清空">×</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- 视图1：提纲背诵（含并排对照） -->
+      <section class="view-panel active" id="viewReading"></section>
+
+      <!-- 视图2：闪卡抽背 -->
+      <section class="view-panel" id="viewFlashcard">
+        <div class="fc-toolbar">
+          <div class="group" id="deckChips">
+            <button class="chip active" data-deck="all">全部考点</button>
+            <button class="chip" data-deck="S">🔥 热度 S 必背</button>
+            <button class="chip" data-deck="revised">✏️ 仅抽有修改</button>
+            <button class="chip" data-deck="unmastered">📖 尚未背熟</button>
+            <button class="chip" data-deck="bookmarked">⭐ 难点收藏</button>
+            <button class="chip" data-deck="quick">⚡ 考前速记6块</button>
+          </div>
+          <div class="group">
+            <button class="icon-btn" id="btnShuffle">🔀 随机乱序</button>
+            <button class="icon-btn" id="btnFcCloze">挖空背面：关</button>
+            <span class="nav-pill" id="fcCounter">0 / 0</span>
+          </div>
+        </div>
+        <div id="fcContainer"></div>
+      </section>
+
+      <!-- 视图3：全站修正总览清单 -->
+      <section class="view-panel" id="viewDifflog"></section>
+    </main>
+  </div>
+</div>
+
+<script>
+const SITE_DATA = {"sourceUrl": "https://lystarrail.github.io/sx-review/#cover", "sourceTitle": "思想道德与法治统考复习提纲（回退版·融入修正）", "refDocTitle": "《思想道德与法治》综合背诵提纲（2023年版教材·思考题·往年题全覆盖）", "examNotes": {"notice": "\n<b>总原则：<\/b>这门课不是靠长篇发挥得分，而是靠“教材框题 + 关键词 + 分点表达”。先背段首句和固定词组，再学会把材料往点上贴。\n  ", "cards": [{"title": "1. 简答题怎么背", "html": "<ul>\n<li><b>优先背固定内容：<\/b>“内容、特征、基本精神、主要内容、基本原则、基本内容、作用、意义、要求”。<\/li>\n<li><b>4分题一般写4点左右：<\/b>每点一句核心话即可，关键词准确比大段解释更重要。<\/li>\n<li><b>不要混淆题型：<\/b>“内容”问是什么；“特征”问特点；“意义/作用”问为什么重要；“要求/如何”问怎么做。<\/li>\n<\/ul>"}, {"title": "2. 材料题怎么写", "html": "<ul>\n<li><b>先定位框题：<\/b>看到“如何成就出彩人生”“宪法地位与作用”“如何正当行使权利”，优先想到教材对应标题。<\/li>\n<li><b>先默写采分点，再贴材料：<\/b>每一点后加一句“材料中……体现了……”。<\/li>\n<li><b>分点清楚：<\/b>用①②③或“第一、第二、第三”，让阅卷老师一眼看到采分点。<\/li>\n<\/ul>"}, {"title": "3. 考前背诵顺序", "html": "<ul>\n<li><b>第一轮：<\/b>先背本提纲中“热度S”的标题和黑体关键词。<\/li>\n<li><b>第二轮：<\/b>补“热度A”的完整表述，尤其是法治和道德模块。<\/li>\n<li><b>第三轮：<\/b>看“材料题模板”和“教材校验修正”，避免错别字和概念混用。<\/li>\n<\/ul>"}, {"title": "4. 容易丢分的点", "html": "<ul>\n<li>“法治思维”不要写成泛泛守法，要写：法律至上、权力制约、公平正义、权利保障、程序正当。<\/li>\n<li>“社会主义核心价值观显著特征”不要只写先进性、人民性、真实性，最好展开为教材二级标题。<\/li>\n<li>“宪法地位”和“宪法作用”分开写；“权利行使”要写目的、限度、方式、程序。<\/li>\n<\/ul>"}], "pastExamRowsOrig": [{"year": "2023秋", "focus": "简答：伟大建党精神；社会主义核心价值观内容与特征；社会主义道德核心与原则；中国特色社会主义法治道路；法治思维。材料：个人理想与社会理想、成就出彩人生、宪法地位与作用、宪法实施监督、正当行使权利。", "added": false}, {"year": "2024春", "focus": "简答：理想信念作用；社会主义核心价值观显著特征；中国革命道德主要内容；法律含义与本质；法律运行。材料：忠诚爱国者、五四精神、成就出彩人生、人身权利、提升法治素养。", "added": false}, {"year": "2025春", "focus": "简答：辩证对待人生矛盾；践行社会主义核心价值观要求；中华传统美德基本精神；中国革命道德主要内容；法治思维基本内容。材料：理想信念意义、厚植家国情怀、宪法地位、宪法作用。", "added": false}, {"year": "2025秋", "focus": "简答：反对错误人生观；理想信念作用；中国革命道德；道德与法律关系；宪法基本原则。材料：中国精神磅礴伟力、社会主义核心价值观特征与践行、社会主义法律特征和作用、提高法治素养。", "added": false}, {"year": "2021秋等", "focus": "常见：新时代历史方位；人生价值评价；中华传统美德；道德与法律关系；中国特色社会主义法治体系；宪法地位和作用；中国精神与理想信念。", "added": false}], "pastExamRow2026": {"year": "2026春（增补）", "focus": "简答与材料高频延续：理想信念内涵与作用（精神之钙）；辩证对待人生矛盾；中国精神丰富内涵与忠诚爱国者；社会主义核心价值观显著特征；中国革命道德；道德与法律关系；法治思维基本内容；大学生不断提升法治素养。"}, "hotGradeRows": [{"hot": "S", "topic": "理想信念作用；个人理想与社会理想；理想与现实", "reason": "多次出现在简答和材料题；常与青年、志愿服务、张桂梅等材料结合。"}, {"hot": "S", "topic": "社会主义核心价值观：内容、显著特征、践行要求", "reason": "2023秋、2024春、2025春、2025秋均出现相关设问。"}, {"hot": "S", "topic": "法治思维、宪法地位/作用/原则、法治素养、权利行使", "reason": "法治模块近年稳定高频，常和宪法文件、典型案例结合。"}, {"hot": "S", "topic": "中国革命道德、中华传统美德、社会主义道德核心与原则", "reason": "道德模块的固定背诵点，简答题命中率高。"}, {"hot": "S", "topic": "中国精神、伟大建党精神、爱国主义、忠诚爱国者", "reason": "中国精神与青年材料、抗战精神、五四精神等结合度高。"}, {"hot": "S", "topic": "人生矛盾、错误人生观、成就出彩人生、人生价值评价", "reason": "人生观模块材料题常用，固定框题非常适合直接默写。"}, {"hot": "A", "topic": "道德与法律关系、法律含义与运行、社会主义法律特征", "reason": "近年简答/材料交替出现，法治案例题常用。"}, {"hot": "A", "topic": "中国特色社会主义法治道路、法治体系、全面依法治国", "reason": "适合材料题，尤其与依法治国、法院案例、人大文件结合。"}, {"hot": "B", "topic": "新时代历史方位、时代新人、改革创新", "reason": "频率略低，但属于绪论和中国精神模块的基础框题。"}]}, "chapters": [{"id": "ch0", "title": "二、绪论：担当复兴大任，成就时代新人", "short": "绪论"}, {"id": "ch1", "title": "三、人生观：领悟人生真谛，把握人生方向", "short": "人生观"}, {"id": "ch2", "title": "四、理想信念：追求远大理想，坚定崇高信念", "short": "理想信念"}, {"id": "ch3", "title": "五、中国精神：继承优良传统，弘扬中国精神", "short": "中国精神"}, {"id": "ch4", "title": "六、价值观：明确价值要求，践行价值准则", "short": "价值观"}, {"id": "ch5", "title": "七、道德：遵守道德规范，锤炼道德品格", "short": "道德"}, {"id": "ch6", "title": "八、法治：学习法治思想，提升法治素养", "short": "法治"}], "topics": [{"id": "t_1", "chapterId": "ch0", "chapterTitle": "二、绪论：担当复兴大任，成就时代新人", "chapterShort": "绪论", "title": "新时代历史方位", "hot": "B", "why": "适合简答或材料开头铺垫，常和青年使命结合。", "origHtml": "<ul class=\"\"><li>中国特色社会主义进入新时代，意味着中华民族迎来了从站起来、富起来到强起来的伟大飞跃，迎来了实现中华民族伟大复兴的光明前景。<\/li><li>意味着科学社会主义在21世纪的中国焕发出强大生机活力。<\/li><li>意味着中国特色社会主义道路、理论、制度、文化不断发展，为解决人类问题贡献了中国智慧和中国方案。<\/li><\/ul>", "origExamHints": ["<b>答题提醒：<\/b>问“新时代历史方位”时写“三个意味着”；问“时代内涵”时可补充承前启后、决胜小康、团结奋斗、民族复兴、贡献人类。"], "origNormHints": [], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "补全“三个意味着”教材原话中的关键定语（近代以来久经磨难、高高举起伟大旗帜、拓展发展中国家现代化途径），并补充新时代“两步走”战略安排。", "beforeSnippet": "三个意味着后两句略去“高高举起伟大旗帜”“拓展现代化途径”；未列两步走战略。", "afterSnippet": "补全三个意味着完整教材原话，并附2035年与本世纪中叶“两步走”战略。", "revisedHtml": "<ul>\n  <li><b>民族复兴维度：<\/b>中国特色社会主义进入新时代，意味着<ins>近代以来久经磨难的<\/ins>中华民族迎来了从<b>站起来、富起来到强起来<\/b>的伟大飞跃，迎来了实现中华民族伟大复兴的光明前景。<\/li>\n  <li><b>科学社会主义维度：<\/b>意味着<b>科学社会主义在21世纪的中国<\/b>焕发出强大生机活力，<ins>在世界上高高举起了中国特色社会主义伟大旗帜<\/ins>。<\/li>\n  <li><b>人类文明维度：<\/b>意味着中国特色社会主义道路、理论、制度、文化不断发展，<ins>拓展了发展中国家走向现代化的途径<\/ins>，为解决人类问题贡献了<b>中国智慧和中国方案<\/b>。<\/li>\n  <li><ins><b>【补充·两步走战略安排】<\/b>① 2020年到2035年，<b>基本实现社会主义现代化<\/b>；② 2035年到本世纪中叶，把我国建成<b>富强民主文明和谐美丽的社会主义现代化强国<\/b>。<\/ins><\/li>\n<\/ul>", "revisedHint": "<b>答题提醒：<\/b>问“新时代历史方位”写完整版“三个意味着”；若题干涉及“第二个百年奋斗目标”，顺带写出“两步走”战略与“五个时代”。"}, {"id": "t_2", "chapterId": "ch0", "chapterTitle": "二、绪论：担当复兴大任，成就时代新人", "chapterShort": "绪论", "title": "时代新人要求", "hot": "B", "why": "绪论基础框题，容易作为材料题开头。", "origHtml": "<ul class=\"\"><li><b>立大志：<\/b>有崇高的理想信念，牢记使命，自信自励。<\/li><li><b>明大德：<\/b>锤炼高尚品格，崇德修身，启润青春。<\/li><li><b>成大才：<\/b>有高强的本领才干，勤奋学习，全面发展。<\/li><li><b>担大任：<\/b>有天下兴亡、匹夫有责的担当精神，讲求奉献，实干进取。<\/li><\/ul>", "origExamHints": ["<b>答题提醒：<\/b>记忆：志、德、才、任。材料中看到“青年使命”“强国有我”，可用这一组。"], "origNormHints": [], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "在“立大志、明大德、成大才、担大任”四点基础上，补全教材高频引用的“新时代好青年标准（有理想、敢担当、能吃苦、肯奋斗）”与“志气、骨气、底气”表述。", "beforeSnippet": "仅列立大志、明大德、成大才、担大任四条。", "afterSnippet": "补充“志气、骨气、底气”及新时代好青年“有理想、敢担当、能吃苦、肯奋斗”标准。", "revisedHtml": "<ul>\n  <li><b>立大志：<\/b>有崇高的理想信念，牢记使命，自信自励<ins>（增强做中国人的<b>志气、骨气、底气<\/b>，坚定“四个自信”）<\/ins>。<\/li>\n  <li><b>明大德：<\/b>锤炼高尚品格，崇德修身，启润青春<ins>（把正确的道德认知、自觉的道德养成、积极的道德实践结合贯通）<\/ins>。<\/li>\n  <li><b>成大才：<\/b>有高强的本领才干，勤奋学习，全面发展<ins>（把学习作为首要任务，求真学问、练真本领）<\/ins>。<\/li>\n  <li><b>担大任：<\/b>有天下兴亡、匹夫有责的担当精神，讲求奉献，实干进取<ins>（坚持实践第一、知行合一）<\/ins>。<\/li>\n  <li><ins><b>【补充·新时代好青年标准】<\/b>坚定不移听党话、跟党走，怀抱梦想又脚踏实地，敢想敢为又善作善成，立志做<b>有理想、敢担当、能吃苦、肯奋斗<\/b>的新时代好青年。<\/ins><\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_3", "chapterId": "ch0", "chapterTitle": "二、绪论：担当复兴大任，成就时代新人", "chapterShort": "绪论", "title": "思想道德与法律/法治的关系", "hot": "S", "why": "2025秋、2021秋等多次出现；关系题非常适合固定模板。", "origHtml": "<ul class=\"\"><li>思想道德和法律都是调节人们思想行为、协调人际关系、维护社会秩序的重要手段。<\/li><li>二者都是上层建筑的重要组成部分，共同服务于一定的经济基础。<\/li><li>思想道德建设为法治建设提供思想指引和价值基础。<\/li><li>法治建设为思想道德建设提供制度支撑和法律保障。<\/li><\/ul>", "origExamHints": ["<b>答题提醒：<\/b>关系题模板：共同点 + A为B提供基础/指引 + B为A提供保障/支撑。"], "origNormHints": [], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "补全教材核心金句“法律是成文的道德，道德是内心的法律；法安天下，德润人心”，并补充思想道德指引法治与法治保障道德的各三层展开要点（15分材料题必用）。", "beforeSnippet": "仅写四条高度概括句，缺“法律是成文的道德”金句及双方展开细目。", "afterSnippet": "补全金句、相辅相成总定性及“思想指引/制度支撑”各三层展开与结语。", "revisedHtml": "<ul>\n  <li><b>共同点（定位与功能）：<\/b>思想道德和法律都是<b>调节人们思想行为、协调人际关系、维护社会秩序<\/b>的重要手段；都是<b>上层建筑<\/b>的重要组成部分，共同服务于一定的经济基础。<\/li>\n  <li><ins><b>总体关系：<\/b>二者<b>相辅相成、相互促进<\/b>（<b>法律是成文的道德，道德是内心的法律；法安天下，德润人心<\/b>）。<\/ins><\/li>\n  <li><b>思想道德建设为法治建设提供思想指引和价值基础：<\/b><ins>① 为法律的制定、发展和完善提供价值准则，是社会主义法律正当性和合理性的重要基础；② 促进人们自觉尊法学法守法用法，维护法律权威；③ 调整范围和方式更广泛灵活，共同促进良好社会秩序形成。<\/ins><\/li>\n  <li><b>法治建设为思想道德建设提供制度支撑和法律保障：<\/b><ins>通过国家强制力对思想道德基本原则予以确认。① 科学立法和民主立法将道德融入法律，使法治成为良法善治；② 严格执法和公正司法维护公平正义，弘扬真善美、打击假恶丑；③ 全民普法和守法提高信守法律的道德水平，引导自觉履责。<\/ins><\/li>\n  <li><ins><b>结论：<\/b>法治和德治<b>不可分离、不可偏废<\/b>，国家治理需要法律和道德协同发力。<\/ins><\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_4", "chapterId": "ch1", "chapterTitle": "三、人生观：领悟人生真谛，把握人生方向", "chapterShort": "人生观", "title": "人的本质与个人社会关系", "hot": "A", "why": "是人生观模块的理论基础，可用于自我价值与社会价值题。", "origHtml": "<ul class=\"\"><li>人的本质不是单个人所固有的抽象物，在其现实性上，它是一切社会关系的总和。社会属性是人的本质属性。<\/li><li>个人与社会是对立统一的关系，二者相互依存、相互制约、相互促进。<\/li><li>个人与社会的关系，最根本的是个人利益与社会利益的关系。<\/li><li>人的社会性决定了人只有在推动社会进步的过程中才能实现自我的发展。<\/li><\/ul>", "origExamHints": ["<b>答题提醒：<\/b>问自我价值与社会价值时，先写个人与社会辩证关系，再写自我价值/社会价值。"], "origNormHints": [], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "补充“社会是人的存在形式”“推动和实现人的全面发展是社会发展的根本目标”及社会主义社会中个人利益与社会利益根本一致的具体阐释。", "beforeSnippet": "仅点出“最根本的是个人利益与社会利益的关系”，未展开二者关系内容。", "afterSnippet": "补全“社会是人的存在形式”与个人利益、社会利益根本一致及前提保障关系。", "revisedHtml": "<ul>\n  <li><b>人的本质：<\/b>人的本质不是单个人所固有的抽象物，在其现实性上，<b>它是一切社会关系的总和<\/b>；<b>社会属性是人的本质属性<\/b>。<\/li>\n  <li><b>个人与社会的辩证关系：<\/b>二者是<b>对立统一<\/b>的关系，相互依存、相互制约、相互促进。<ins><b>社会是人的存在形式<\/b>，<b>推动和实现人的全面发展是社会发展的根本目标<\/b>。<\/ins><\/li>\n  <li><b>个人利益与社会利益的关系（最根本）：<\/b><ins>在社会主义社会中，二者在根本上是一致的。社会利益不是个人利益的简单相加，而是所有人利益的有机统一，体现了个人根本利益和长远利益，是个人利益得以实现的<b>前提、基础和保障<\/b>。<\/ins><\/li>\n  <li><b>实践要求：<\/b>人的社会性决定了人只有在推动社会进步的过程中才能实现自我发展。<\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_5", "chapterId": "ch1", "chapterTitle": "三、人生观：领悟人生真谛，把握人生方向", "chapterShort": "人生观", "title": "人生观主要内容", "hot": "A", "why": "常作为基础简答，也可放在材料题开头。", "origHtml": "<ul class=\"\"><li><b>人生目的：<\/b>关于自身行为的根本指向和人生追求，回答“人为什么活着”，在人生观中居于核心地位。<\/li><li><b>人生态度：<\/b>对人生问题相对稳定的心理倾向和精神状态，回答“人应当如何活着”。<\/li><li><b>人生价值：<\/b>人的生命及其实践活动对于社会和个人所具有的作用和意义，回答“什么样的人生才有价值”。<\/li><li>三者相互影响、紧密关联：人生目的决定态度和价值评判；人生态度影响目的持守和价值实现；人生价值制约目的和态度选择。<\/li><\/ul>", "origExamHints": ["<b>答题提醒：<\/b>记忆：目的、态度、价值。目的居核心地位。"], "origNormHints": [], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "在“人生目的”条补齐教材核心采分点——人生目的决定“人生道路、人生态度、人生价值选择”。", "beforeSnippet": "人生目的仅写“在人生观中居于核心地位”。", "afterSnippet": "补明人生目的“决定人生道路、人生态度、人生价值选择”。", "revisedHtml": "<ul>\n  <li><b>人生目的：<\/b>关于自身行为的根本指向和人生追求，回答“人为什么活着”，在人生观中居于<b>核心地位<\/b>，<ins><b>决定人生道路、人生态度、人生价值选择<\/b><\/ins>。<\/li>\n  <li><b>人生态度：<\/b>通过生活实践形成的对人生问题相对稳定的心理倾向和精神状态，回答“人应当如何活着”。<\/li>\n  <li><b>人生价值：<\/b>人的生命及其实践活动对于社会和个人所具有的作用和意义，回答“什么样的人生才有价值”。<\/li>\n  <li><b>三者关系：<\/b>相互影响、紧密关联。人生目的决定对待实际生活的态度和对人生价值的评判；人生态度影响对人生目的的持守和人生价值的实现；人生价值制约对人生目的和人生态度的选择。<\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_6", "chapterId": "ch1", "chapterTitle": "三、人生观：领悟人生真谛，把握人生方向", "chapterShort": "人生观", "title": "自我价值与社会价值", "hot": "A", "why": "与个人社会关系、理想材料题可互相套用。", "origHtml": "<ul class=\"\"><li>人生价值内在地包含自我价值和社会价值两个方面。<\/li><li><b>自我价值：<\/b>个体的人生活动对自己的生存和发展所具有的价值，主要表现为对自身物质和精神需要的满足程度。<\/li><li><b>社会价值：<\/b>个体的实践活动对社会、他人所具有的价值。<\/li><li>二者既相互区别，又密切联系、相互依存：自我价值的实现是个体为社会创造更大价值的前提；社会价值的实现是个体自我完善、全面发展的保障。<\/li><\/ul>", "origExamHints": [], "origNormHints": [], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "补全教材“两个必要/重要条件”的完整对仗表述（自我价值是个体生存和发展的必要条件；社会价值是社会存在和发展的重要条件），课后思考题标准采分点。", "beforeSnippet": "辩证关系漏掉了“必要条件”与“重要条件”两个前半句。", "afterSnippet": "补齐“自我价值是个体生存和发展的必要条件”“社会价值是社会存在和发展的重要条件”。", "revisedHtml": "<ul>\n  <li>人生价值内在地包含<b>自我价值<\/b>和<b>社会价值<\/b>两个方面，构成人生价值的矛盾统一体。<\/li>\n  <li><b>自我价值：<\/b>个体的人生活动对自己的生存和发展所具有的价值，主要表现为对自身物质和精神需要的满足程度。<\/li>\n  <li><b>社会价值：<\/b>个体的实践活动对社会、他人所具有的价值。<\/li>\n  <li><b>辩证关系（既相互区别，又密切联系、相互依存）：<\/b>\n    <br/>① 一方面，<ins><b>人生的自我价值是个体生存和发展的必要条件<\/b>，<\/ins><b>人生自我价值的实现是个体为社会创造更大价值的前提<\/b>；\n    <br/>② 另一方面，<ins><b>人生的社会价值是社会存在和发展的重要条件<\/b>，<\/ins><b>人生社会价值的实现是个体自我完善、全面发展的保障<\/b><ins>（没有社会价值，人的自我价值就无法存在）<\/ins>。<\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_7", "chapterId": "ch1", "chapterTitle": "三、人生观：领悟人生真谛，把握人生方向", "chapterShort": "人生观", "title": "正确的人生观", "hot": "A", "why": "可以作为人生观题的总答题框架。", "origHtml": "<ul class=\"\"><li><b>高尚的人生追求：<\/b>服务人民、奉献社会。<\/li><li><b>积极进取的人生态度：<\/b>人生须认真、人生当务实、人生应乐观、人生要进取。<\/li><li><b>正确评价并努力实现人生价值。<\/b><\/li><\/ul>", "origExamHints": [], "origNormHints": [], "hasRevision": false, "revTags": [], "revSummary": "", "beforeSnippet": "", "afterSnippet": "", "revisedHtml": "<ul class=\"\"><li><b>高尚的人生追求：<\/b>服务人民、奉献社会。<\/li><li><b>积极进取的人生态度：<\/b>人生须认真、人生当务实、人生应乐观、人生要进取。<\/li><li><b>正确评价并努力实现人生价值。<\/b><\/li><\/ul>", "revisedHint": ""}, {"id": "t_8", "chapterId": "ch1", "chapterTitle": "三、人生观：领悟人生真谛，把握人生方向", "chapterShort": "人生观", "title": "人生价值的评价与实现", "hot": "A", "why": "2021秋等出现，常作为简答题。", "origHtml": "<ul class=\"\"><li><b>根本尺度：<\/b>看一个人的实践活动是否符合社会发展的客观规律，是否促进了历史的进步。<\/li><li>评价方法：既要看贡献的大小，也要看尽力的程度；既要尊重物质贡献，也要尊重精神贡献；既要注重社会贡献，也要注重自身完善。<\/li><li>实现条件：从社会客观条件出发；从个体自身条件出发；不断增强实现人生价值的能力和本领。<\/li><\/ul>", "origExamHints": ["<b>答题提醒：<\/b>“根本尺度”必须准确写出“客观规律”和“历史进步”。"], "origNormHints": [], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "在“根本尺度”后补全“在今天最重要的是看是否用劳动和聪明才智为国家社会真诚奉献、为人民群众尽心尽力服务”，并补充评价方法与实现条件的关键括注。", "beforeSnippet": "根本尺度只写了前半句，未联系当代标准。", "afterSnippet": "补全当代评价落脚点（为国家社会奉献、为人民服务）及主观能动性说明。", "revisedHtml": "<ul>\n  <li><b>根本尺度：<\/b>看一个人的实践活动<b>是否符合社会发展的客观规律，是否促进了历史的进步<\/b>。<ins>在今天，最重要的是看是否用自己的劳动和聪明才智<b>为国家和社会真诚奉献、为人民群众尽心尽力服务<\/b>。<\/ins><\/li>\n  <li><b>评价方法（三个统一）：<\/b><b>既要看贡献的大小，也要看尽力的程度<\/b><ins>（能力有大小与贡献须尽力相统一）<\/ins>；<b>既要尊重物质贡献，也要尊重精神贡献<\/b>；<b>既要注重社会贡献，也要注重自身完善<\/b>。<\/li>\n  <li><b>实现条件：<\/b><b>从社会客观条件出发<\/b>；<b>从个体自身条件出发<\/b>；<b>不断增强实现人生价值的能力和本领<\/b><ins>（充分发挥主观能动性）<\/ins>。<\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_9", "chapterId": "ch1", "chapterTitle": "三、人生观：领悟人生真谛，把握人生方向", "chapterShort": "人生观", "title": "辩证对待人生矛盾", "hot": "S", "why": "2025春简答、2020秋等高频。", "origHtml": "<ul class=\"\"><li><b>得与失：<\/b>保持平常心，不因一时之得停步，不因一时之失消沉。<\/li><li><b>苦与乐：<\/b>二者对立统一，一定条件下可以相互转化，真正的快乐往往由奋斗的艰苦转化而来。<\/li><li><b>顺与逆：<\/b>善于利用顺境，勇于正视和战胜逆境。<\/li><li><b>生与死：<\/b>敬畏生命、珍爱生命，理性面对自然规律，把有限生命投入有意义事业。<\/li><li><b>荣与辱：<\/b>树立正确荣辱观，明辨荣辱界限。<\/li><\/ul>", "origExamHints": ["<b>答题提醒：<\/b>简答题可只写五组矛盾加一句解释；材料题要联系奋斗、奉献、生命价值。"], "origNormHints": [], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "补全“顺与逆”教材金句“处优而不养尊，受挫而不短志”、“生与死”的“勇于奉献、敢于牺牲”维度，以及“荣与辱”的社会主义荣辱观（八荣八耻）。", "beforeSnippet": "顺逆缺“双面性/处优不养尊”；生死缺“勇于奉献敢于牺牲”；荣辱较简略。", "afterSnippet": "补全五组矛盾的2023版教材完整得分关键词（25春/26春连续高频）。", "revisedHtml": "<ul>\n  <li><b>得与失：<\/b>保持平常心，不因一时之得停步，不因一时之失消沉；<ins>跳出对狭隘个人得失的计较，把小我融入大我，在奉献社会中实现更大价值<\/ins>。<\/li>\n  <li><b>苦与乐：<\/b>二者<b>对立统一，一定条件下可以相互转化<\/b>，真正的快乐往往由奋斗的艰苦转化而来<ins>（青年时代选择吃苦也就选择了收获）<\/ins>。<\/li>\n  <li><b>顺与逆：<\/b><ins>顺境和逆境的作用都是<b>双面的<\/b>，要做到<b>处优而不养尊，受挫而不短志<\/b>，<\/ins>善于利用顺境，勇于正视和战胜逆境。<\/li>\n  <li><b>生与死：<\/b>① 敬畏生命、珍爱生命，理性面对自然规律；② <ins>要有为了崇高目标而<b>勇于奉献、敢于牺牲<\/b>的精神，<\/ins>把有限生命投入无限的为人民服务和民族复兴事业。<\/li>\n  <li><b>荣与辱：<\/b>明确是非、对错、善恶、美丑界限，<ins>坚持<b>社会主义荣辱观（“八荣八耻”）<\/b><\/ins>。<\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_10", "chapterId": "ch1", "chapterTitle": "三、人生观：领悟人生真谛，把握人生方向", "chapterShort": "人生观", "title": "反对错误人生观", "hot": "S", "why": "2025秋简答命中；背诵成本低。", "origHtml": "<ul class=\"\"><li><b>反对拜金主义：<\/b>不能把金钱作为人生唯一目的和衡量人生价值的唯一标准；应做金钱的主人，取之有道。<\/li><li><b>反对享乐主义：<\/b>不能把感官享乐作为人生唯一目的；应在努力奋斗中获得成功与快乐。<\/li><li><b>反对极端个人主义：<\/b>不能以个人利益为唯一出发点和归宿；应正确处理个人与他人、集体、社会的关系。<\/li><li>三种错误人生观共同错误在于没有正确把握个人与社会的辩证关系，对人的需要理解极端、狭隘、片面。<\/li><\/ul>", "origExamHints": [], "origNormHints": [], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "补充极端个人主义的具体表现（极端利己主义和狭隘功利主义），以及三种错误人生观共同本质的落脚点“出发点和落脚点都是一己之私利”。", "beforeSnippet": "极端个人主义未点出两种典型表现；共同错误缺“出发点和落脚点都是一己之私利”。", "afterSnippet": "补全极端利己主义与狭隘功利主义、忽视社会性本质属性及“一己之私利”总括。", "revisedHtml": "<ul>\n  <li><b>反对拜金主义：<\/b>把金钱作为人生唯一目的和衡量人生价值的唯一标准；人应做金钱的主人而非奴隶，依靠劳动合理合法获取财富。<\/li>\n  <li><b>反对享乐主义：<\/b>把享乐尤其是感官享乐作为人生唯一目的；要树立正确消费观，在努力奋斗中获得成功与快乐。<\/li>\n  <li><b>反对极端个人主义：<\/b>个人主义是私有制产物、资产阶级人生观核心；极端个人主义突出强调以个人为中心，<ins>表现为<b>极端利己主义和狭隘功利主义<\/b><\/ins>。<\/li>\n  <li><b>共同本质错误：<\/b>没有正确把握个人与社会的辩证关系，<ins>忽视或否认社会性是人的本质属性，<\/ins>对人的需要理解极端、狭隘、片面，<ins><b>出发点和落脚点都是一己之私利<\/b><\/ins>。<\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_11", "chapterId": "ch1", "chapterTitle": "三、人生观：领悟人生真谛，把握人生方向", "chapterShort": "人生观", "title": "成就出彩人生", "hot": "S", "why": "2023秋、2024春材料题高频。", "origHtml": "<ul class=\"\"><li><b>与历史同向：<\/b>增强历史自觉和历史自信，与历史同步伐、与时代共命运。<\/li><li><b>与祖国同行：<\/b>正确认识国家和民族赋予的历史使命和时代责任。<\/li><li><b>与人民同在：<\/b>把青春与党和人民的事业紧密相连，在服务人民中大有作为。<\/li><li><b>在实践中创造有价值的人生：<\/b>人生价值只有在创造性社会实践中才能实现。<\/li><li><b>在奋斗中创造幸福人生：<\/b>人世间一切幸福都要靠辛勤劳动来创造。<\/li><\/ul>", "origExamHints": ["<b>答题提醒：<\/b>材料题先写五点，再把材料人物的选择、奉献、奋斗分别对应进去。"], "origNormHints": [], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "补全总领句“把自己的小我融入祖国的大我、人民的大我之中”，并按教材原文完善“与历史同向”“与人民同在”及“实践与奋斗”的关键展开句。", "beforeSnippet": "缺总领句“小我融入大我”；将实践与奋斗拆为两点但缺教材核心展开语。", "afterSnippet": "补全“小我融入大我”总括及四框题（三同＋在实践中创造有价值/在奋斗中创造幸福）完整表述。", "revisedHtml": "<ul>\n  <li><ins><b>总要求：<\/b><b>把自己的小我融入祖国的大我、人民的大我之中<\/b>，具体做到“三同＋实践奋斗”：<\/ins><\/li>\n  <li><b>与历史同向：<\/b><ins>正确认识世界和中国发展大势，尊重并顺应历史的选择和人民的选择，<\/ins>增强历史自觉和历史自信，与历史同步伐、与时代共命运。<\/li>\n  <li><b>与祖国同行：<\/b>自觉将人生目标同国家和民族的前途命运紧紧联系在一起，正确认识历史使命和时代责任。<\/li>\n  <li><b>与人民同在：<\/b><ins>人民群众是历史的创造者，<\/ins>把青春与党和人民的事业紧密相连，在服务人民中实现人生价值，<ins>走与人民群众相结合的道路<\/ins>。<\/li>\n  <li><b>在实践中创造有价值的人生，在奋斗中创造幸福人生：<\/b><ins><b>社会实践是实现人生价值的必由之路<\/b>，<\/ins>人生价值只有在创造性社会实践中才能实现；<ins><b>奋斗是青春最亮丽的底色<\/b>，<\/ins>人世间一切幸福都要靠辛勤劳动来创造。<\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_12", "chapterId": "ch2", "chapterTitle": "四、理想信念：追求远大理想，坚定崇高信念", "chapterShort": "理想信念", "title": "理想与信念的内涵和特征", "hot": "A", "why": "固定概念题，近年常与理想信念作用搭配。", "origHtml": "<ul class=\"\"><li><b>理想：<\/b>在实践中形成的、有实现可能性的、对未来社会和自身发展目标的向往与追求，是世界观、人生观、价值观在奋斗目标上的集中体现。<\/li><li><b>理想特征：<\/b>超越性、实践性、时代性。<\/li><li><b>信念：<\/b>在一定认识基础上确立的对某种思想或事物坚信不疑并身体力行的精神状态，是认知、情感和意志的有机统一体。<\/li><li><b>信念特征：<\/b>执着性、支撑性、多样性。<\/li><li><b>关系：<\/b>理想是信念所指的对象，信念是理想实现的保障；离开理想，信念无从产生；离开信念，理想寸步难行。<\/li><\/ul>", "origExamHints": ["<b>答题提醒：<\/b>记忆：理想“超实时代”，信念“执支多”。"], "origNormHints": [], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "在“信念特征”处补充常考细节：高层次信念决定低层次信念，信仰是最高层次的信念（有盲目与科学之分）。", "beforeSnippet": "信念特征仅列出“执着性、支撑性、多样性”三词。", "afterSnippet": "在多样性后补充“高层次信念决定低层次信念；信仰是最高层次的信念”。", "revisedHtml": "<ul>\n  <li><b>理想：<\/b>人们在实践中形成的、有实现可能性的、对未来社会和自身发展目标的向往与追求，是世界观、人生观、价值观在奋斗目标上的集中体现。<\/li>\n  <li><b>理想特征：<\/b><b>超越性<\/b>、<b>实践性<\/b>、<b>时代性<\/b>。<\/li>\n  <li><b>信念：<\/b>在一定认识基础上确立的对某种思想或事物坚信不疑并身体力行的精神状态，是<b>认知、情感和意志的有机统一体<\/b>。<\/li>\n  <li><b>信念特征：<\/b><b>执着性<\/b>、<b>支撑性<\/b>、<b>多样性<\/b><ins>（高层次信念决定低层次信念；<b>信仰是最高层次的信念<\/b>，有盲目与科学之分）<\/ins>。<\/li>\n  <li><b>关系：<\/b>二者相互依存、难以分割；<b>理想是信念所指的对象，信念是理想实现的保障<\/b>。<\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_13", "chapterId": "ch2", "chapterTitle": "四、理想信念：追求远大理想，坚定崇高信念", "chapterShort": "理想信念", "title": "理想信念的作用", "hot": "S", "why": "2025春、2025秋、2024春等高频简答。", "origHtml": "<ul class=\"\"><li><b>昭示奋斗目标：<\/b>为人生指明方向，是思想和行为的定向器。<\/li><li><b>催生前进动力：<\/b>激励人们以惊人的毅力和不懈努力成就事业。<\/li><li><b>提供精神支柱：<\/b>是精神生活领域安身立命的根本。<\/li><li><b>提高精神境界：<\/b>统一精神生活，引导人不断追求更高目标。<\/li><\/ul>", "origExamHints": ["<b>答题提醒：<\/b>这题可直接默写四句；材料题再加“青年应坚定理想信念”。"], "origNormHints": [], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "补充总括金句“理想信念是人的精神世界的核心，是人精神上的‘钙’；理想指引方向，信念决定成败”，并充实精神支柱与精神境界的教材原话（全书第一高频题，26春再次考查）。", "beforeSnippet": "直接列四条，缺少“精神之钙”总括句和“衡量精神境界高下的标尺”等细节。", "afterSnippet": "补全“精神之钙”总括句＋四条作用完整教材原话。", "revisedHtml": "<ul>\n  <li><ins><b>总括定位：<\/b>理想信念是人的精神世界的核心，是人<b>精神上的“钙”<\/b>；<b>理想指引方向，信念决定成败<\/b>。<\/ins><\/li>\n  <li><b>昭示奋斗目标：<\/b>为人生指明方向，是人的思想和行为的“定向器”。<\/li>\n  <li><b>催生前进动力：<\/b>激发人们以惊人的毅力和不懈努力去成就事业。<\/li>\n  <li><b>提供精神支柱：<\/b>是一个人在精神生活领域“安身立命”的根本，<ins>筑牢信仰之基、补足精神之“钙”、把稳思想之舵<\/ins>。<\/li>\n  <li><b>提高精神境界：<\/b><ins>是衡量一个人精神境界高下的重要标尺，<\/ins>使精神世界健康有序，引导人不断追求更高目标、塑造高尚人格。<\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_14", "chapterId": "ch2", "chapterTitle": "四、理想信念：追求远大理想，坚定崇高信念", "chapterShort": "理想信念", "title": "为什么信仰马克思主义", "hot": "A", "why": "用于“坚定信仰信念信心”题。", "origHtml": "<ul class=\"\"><li>马克思主义是认识世界、改造世界的强大思想武器。<\/li><li>马克思主义是科学的理论，创造性地揭示了人类社会发展规律。<\/li><li>马克思主义是人民的理论，第一次创立了人民实现自身解放的思想体系。<\/li><li>马克思主义是实践的理论，指引着人民改造世界的行动。<\/li><li>马克思主义是不断发展的开放的理论，始终站在时代前沿。<\/li><li>马克思主义是党和人民事业不断发展的根本，是党和人民不断奋进的泉源。<\/li><\/ul>", "origExamHints": [], "origNormHints": [], "hasRevision": true, "revTags": ["术语纠偏", "采分点补全"], "revSummary": "将原网页第6条“党和人民事业不断发展的根本，是党和人民不断奋进的泉源”修正为2023版教材准确原文“参天大树之根本、万里长河之泉源”，并补充“人民性是本质属性”。", "beforeSnippet": "“是党和人民事业不断发展的根本，是党和人民不断奋进的泉源。”", "afterSnippet": "修正为教材原文“参天大树之根本、万里长河之泉源（共产党人的精神支柱和政治灵魂）”。", "revisedHtml": "<ul>\n  <li>马克思主义是我们<b>认识世界、改造世界的强大思想武器<\/b>。<\/li>\n  <li>马克思主义是<b>科学的理论<\/b>，创造性地揭示了人类社会发展规律。<\/li>\n  <li>马克思主义是<b>人民的理论<\/b>，第一次创立了人民实现自身解放的思想体系<ins>（人民性是马克思主义的本质属性）<\/ins>。<\/li>\n  <li>马克思主义是<b>实践的理论<\/b>，指引着人民改造世界的行动。<\/li>\n  <li>马克思主义是<b>不断发展的开放的理论<\/b>，始终站在时代前沿<ins>（马克思主义中国化时代化不断开辟新境界）<\/ins>。<\/li>\n  <li>马克思主义是党和人民事业不断发展的<ins><b>参天大树之根本<\/b>、<b>万里长河之泉源<\/b>，是共产党人的精神支柱和政治灵魂<\/ins>。<\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_15", "chapterId": "ch2", "chapterTitle": "四、理想信念：追求远大理想，坚定崇高信念", "chapterShort": "理想信念", "title": "坚定信仰信念信心", "hot": "A", "why": "2021秋考过，常与青年使命结合。", "origHtml": "<ul class=\"\"><li><b>增强对马克思主义、共产主义的信仰：<\/b>胸怀共产主义远大理想，认识到共产主义是现实运动和长远目标相统一的过程。<\/li><li><b>增强对中国特色社会主义的信念：<\/b>中国特色社会主义是科学社会主义，中国共产党的领导是中国特色社会主义最本质的特征和最大优势。<\/li><li><b>增强对实现中华民族伟大复兴的信心：<\/b>实现中华民族伟大复兴是光荣而艰巨的事业，大学生要增强道路自信、理论自信、制度自信、文化自信。<\/li><\/ul>", "origExamHints": [], "origNormHints": [], "hasRevision": true, "revTags": ["术语纠偏"], "revSummary": "将原网页“中国共产党的领导是中国特色社会主义最本质的特征和最大优势”修正为党章与教材严格规范表述：“是中国特色社会主义最本质的特征，是中国特色社会主义制度的最大优势”（补回“制度的”三字）。", "beforeSnippet": "“中国共产党的领导是中国特色社会主义最本质的特征和最大优势。”", "afterSnippet": "修正为“是中国特色社会主义最本质的特征，是中国特色社会主义制度的最大优势”。", "revisedHtml": "<ul>\n  <li><b>增强对马克思主义、共产主义的信仰：<\/b>胸怀共产主义远大理想，认识到共产主义是<b>现实运动和长远目标相统一<\/b>的过程。<\/li>\n  <li><b>增强对中国特色社会主义的信念：<\/b>中国特色社会主义是科学社会主义；<b>中国共产党的领导是中国特色社会主义最本质的特征，<ins>是中国特色社会主义制度的最大优势<\/ins><\/b>。<\/li>\n  <li><b>增强对实现中华民族伟大复兴的信心：<\/b>实现中华民族伟大复兴是光荣而艰巨的事业，大学生要增强<b>道路自信、理论自信、制度自信、文化自信<\/b>，<ins>自觉做共产主义远大理想和中国特色社会主义共同理想的坚定信仰者、忠实实践者<\/ins>。<\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_16", "chapterId": "ch2", "chapterTitle": "四、理想信念：追求远大理想，坚定崇高信念", "chapterShort": "理想信念", "title": "理想与现实的辩证统一", "hot": "A", "why": "常作为理想信念材料题的分论点。", "origHtml": "<ul class=\"\"><li>理想与现实是对立统一的，现实是理想的基础，理想在一定条件下可以转化为未来的现实。<\/li><li>实现理想具有长期性、艰巨性和曲折性。<\/li><li>艰苦奋斗是实现理想的重要条件；理想信念必须见诸行动才有说服力。<\/li><\/ul>", "origExamHints": [], "origNormHints": [], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "补全“对立性（应然与实然）”与“统一性（现实中包含着理想的因素，理想中也包含着现实）”两层教材核心原理，避免简答丢分。", "beforeSnippet": "第1条仅写“对立统一，现实是理想的基础，理想可转化为未来现实”。", "afterSnippet": "明确拆出“对立性（应然与实然）”与“统一性（现实中含理想、理想中含现实）”。", "revisedHtml": "<ul>\n  <li><b>辩证看待理想与现实的对立统一：<\/b>\n    <br/>① <ins><b>对立性：<\/b>表现为“应然”与“实然”的矛盾（理想不等于现实）；<\/ins>\n    <br/>② <ins><b>统一性：<\/b>一方面<b>现实中包含着理想的因素<\/b>，孕育着理想的发展；另一方面<b>理想中也包含着现实<\/b>，包含现实中必然发展的因素和转化为现实的条件，在一定条件下理想可以转化为未来的现实。脱离现实谈理想就会成为空想。<\/ins><\/li>\n  <li>实现理想具有<b>长期性、艰巨性和曲折性<\/b>。<\/li>\n  <li><b>艰苦奋斗是实现理想的重要条件<\/b>；理想信念必须见诸行动才有说服力。<\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_17", "chapterId": "ch2", "chapterTitle": "四、理想信念：追求远大理想，坚定崇高信念", "chapterShort": "理想信念", "title": "个人理想与社会理想", "hot": "S", "why": "2023秋材料题直接考查。", "origHtml": "<ul class=\"\"><li><b>个人理想：<\/b>一定历史条件和社会关系中的个体对未来物质生活、精神生活的向往和追求。<\/li><li><b>社会理想：<\/b>社会集体乃至社会全体成员的共同理想，即全社会占主导地位的共同奋斗目标。<\/li><li><b>关系实质：<\/b>个人与社会关系在理想层面的反映，二者相互联系、相互影响、相互制约。<\/li><li><b>个人理想以社会理想为指引：<\/b>要顺应社会要求、担当时代责任。<\/li><li><b>社会理想是个人理想的凝聚和升华：<\/b>要摆正个人理想同社会理想的关系。<\/li><li><b>青年做法：<\/b>把人生理想融入国家和民族事业，在实现社会理想的过程中努力实现个人理想。<\/li><\/ul>", "origExamHints": ["<b>答题提醒：<\/b>材料题可用“融入大我”“把个人前途同国家民族命运结合”收束。"], "origNormHints": [], "hasRevision": true, "revTags": ["术语纠偏", "采分点补全"], "revSummary": "核心纠偏：原网页第5条误写为“社会理想是个人理想的凝聚和升华”，2023版教材准确原文为“汇聚和升华”；同时补明当代中国的社会理想内容及“个人理想服从共同理想（得其大者可以兼其小）”。", "beforeSnippet": "“社会理想是个人理想的凝聚和升华”（与教材原文“汇聚”不符）。", "afterSnippet": "纠偏为“社会理想是对个人理想的汇聚和升华”，并补全“个人理想服从共同理想”等要点。", "revisedHtml": "<ul>\n  <li><b>个人理想：<\/b>一定历史条件和社会关系中的个体对未来物质生活、精神生活的向往和追求。<\/li>\n  <li><b>社会理想：<\/b>社会全体成员的共同理想<ins>（在当代中国即<b>中国特色社会主义共同理想和共产主义远大理想<\/b>）<\/ins>。<\/li>\n  <li><b>关系实质：<\/b>个人与社会关系在理想层面的反映，二者相互联系、相互影响、相互制约。<\/li>\n  <li><b>个人理想以社会理想为指引：<\/b><ins>从根本上说个人理想由社会理想规定、从属于社会理想；<\/ins>要顺应社会要求、担当时代责任。<\/li>\n  <li><b>社会理想是对个人理想的<ins>汇聚<\/ins>和升华：<\/b><ins>社会理想建立在广大社会成员个人理想基础之上；当二者冲突时，应使<b>个人理想服从共同理想<\/b>（“得其大者可以兼其小”）。<\/ins><\/li>\n  <li><b>青年做法：<\/b>把个人理想融入国家和民族的事业中，在实现社会理想的过程中努力实现个人理想。<\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_18", "chapterId": "ch2", "chapterTitle": "四、理想信念：追求远大理想，坚定崇高信念", "chapterShort": "理想信念", "title": "为实现中国梦注入青春能量", "hot": "A", "why": "适合青年材料题结尾。", "origHtml": "<ul class=\"\"><li><b>立鸿鹄志，做奋斗者：<\/b>既志向高远，又脚踏实地奋斗。<\/li><li><b>心怀“国之大者”，敢于担当：<\/b>立为国奉献、为民服务之志。<\/li><li><b>自觉躬身实践，知行合一：<\/b>埋头苦干，用实干成就事业。<\/li><\/ul>", "origExamHints": [], "origNormHints": [], "hasRevision": false, "revTags": [], "revSummary": "", "beforeSnippet": "", "afterSnippet": "", "revisedHtml": "<ul class=\"\"><li><b>立鸿鹄志，做奋斗者：<\/b>既志向高远，又脚踏实地奋斗。<\/li><li><b>心怀“国之大者”，敢于担当：<\/b>立为国奉献、为民服务之志。<\/li><li><b>自觉躬身实践，知行合一：<\/b>埋头苦干，用实干成就事业。<\/li><\/ul>", "revisedHint": ""}, {"id": "t_19", "chapterId": "ch3", "chapterTitle": "五、中国精神：继承优良传统，弘扬中国精神", "chapterShort": "中国精神", "title": "中国精神的丰富内涵", "hot": "S", "why": "固定内容，2025秋材料涉及中国精神。", "origHtml": "<ul class=\"\"><li><b>伟大创造精神。<\/b><\/li><li><b>伟大奋斗精神。<\/b><\/li><li><b>伟大团结精神。<\/b><\/li><li><b>伟大梦想精神。<\/b><\/li><li>中华民族崇尚精神的优秀传统表现为：重视精神生活；对理想的不懈追求；对品格养成的重视。<\/li><\/ul>", "origExamHints": [], "origNormHints": [], "hasRevision": true, "revTags": ["术语纠偏", "采分点补全"], "revSummary": "将崇尚精神优秀传统第1条“重视精神生活”规范为教材原文“对物质生活与精神生活相互关系的独到理解”；并补充回答“中国精神丰富性”大题的完整三层次提示。", "beforeSnippet": "仅写“重视精神生活”；未提示建党精神谱系与民族/时代精神在答题中的整合层次。", "afterSnippet": "修正为“对物质生活与精神生活相互关系的独到理解”，并补充中国精神完整三层次答题视角。", "revisedHtml": "<ul>\n  <li><b>四个伟大精神：<\/b><b>伟大创造精神<\/b>、<b>伟大奋斗精神<\/b>、<b>伟大团结精神<\/b>、<b>伟大梦想精神<\/b>。<\/li>\n  <li><b>中华民族崇尚精神的优秀传统（三表现）：<\/b>① <ins>对<b>物质生活与精神生活相互关系的独到理解<\/b>（见利思义、以义制利、先义后利）<\/ins>；② 对<b>理想的不懈追求<\/b>；③ 对<b>品格养成的重视<\/b>（将“立德”置于“三不朽”之首）。<\/li>\n  <li><ins><b>【答题层次补全】<\/b>答“中国精神的丰富内涵”大题时，可统筹三层：① 四个伟大精神；② 伟大建党精神及中国共产党人的精神谱系；③ <b>以爱国主义为核心的民族精神和以改革创新为核心的时代精神<\/b>。<\/ins><\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_20", "chapterId": "ch3", "chapterTitle": "五、中国精神：继承优良传统，弘扬中国精神", "chapterShort": "中国精神", "title": "中国精神是兴国强国之魂", "hot": "S", "why": "2025秋、2021秋等材料题高频。", "origHtml": "<ul class=\"\"><li><b>凝聚中国力量的精神纽带：<\/b>维系中华民族生存发展，维护国家统一和民族团结。<\/li><li><b>激发创新创造的精神动力：<\/b>使全体人民保持昂扬向上的精神状态，勇于变革创新。<\/li><li><b>推进复兴伟业的精神支柱：<\/b>坚定理想信念，坚定不移走自己的路。<\/li><\/ul>", "origExamHints": ["<b>答题提醒：<\/b>遇到抗战精神、抗疫精神、建党精神等材料，都可以回到“中国精神的磅礴伟力”三点。"], "origNormHints": [], "hasRevision": false, "revTags": [], "revSummary": "", "beforeSnippet": "", "afterSnippet": "", "revisedHtml": "<ul class=\"\"><li><b>凝聚中国力量的精神纽带：<\/b>维系中华民族生存发展，维护国家统一和民族团结。<\/li><li><b>激发创新创造的精神动力：<\/b>使全体人民保持昂扬向上的精神状态，勇于变革创新。<\/li><li><b>推进复兴伟业的精神支柱：<\/b>坚定理想信念，坚定不移走自己的路。<\/li><\/ul>", "revisedHint": ""}, {"id": "t_21", "chapterId": "ch3", "chapterTitle": "五、中国精神：继承优良传统，弘扬中国精神", "chapterShort": "中国精神", "title": "伟大建党精神", "hot": "S", "why": "2023秋简答；必须逐字准确。", "origHtml": "<ul class=\"\"><li><b>坚持真理、坚守理想。<\/b><\/li><li><b>践行初心、担当使命。<\/b><\/li><li><b>不怕牺牲、英勇斗争。<\/b><\/li><li><b>对党忠诚、不负人民。<\/b><\/li><li>伟大建党精神是中国共产党的精神之源。<\/li><\/ul>", "origExamHints": ["<b>答题提醒：<\/b>注意最后一句是“不负人民”，不要写错。"], "origNormHints": ["<b>教材规范：<\/b>伟大建党精神最后一句应写为“<b>对党忠诚、不负人民<\/b>”，不要写错。"], "hasRevision": false, "revTags": [], "revSummary": "", "beforeSnippet": "", "afterSnippet": "", "revisedHtml": "<ul class=\"\"><li><b>坚持真理、坚守理想。<\/b><\/li><li><b>践行初心、担当使命。<\/b><\/li><li><b>不怕牺牲、英勇斗争。<\/b><\/li><li><b>对党忠诚、不负人民。<\/b><\/li><li>伟大建党精神是中国共产党的精神之源。<\/li><\/ul>", "revisedHint": ""}, {"id": "t_22", "chapterId": "ch3", "chapterTitle": "五、中国精神：继承优良传统，弘扬中国精神", "chapterShort": "中国精神", "title": "爱国主义的内涵与本质", "hot": "S", "why": "爱国主义常和忠诚爱国者、青年材料结合。", "origHtml": "<ul class=\"\"><li><b>基本内涵：<\/b>爱祖国的大好河山，爱自己的骨肉同胞，爱祖国的灿烂文化，爱自己的国家。<\/li><li><b>本质：<\/b>当代中国，爱国主义的本质就是坚持爱国和爱党、爱社会主义高度统一。<\/li><li><b>基本要求：<\/b>拥护国家基本制度，遵守宪法法律，维护国家安全和统一，捍卫国家利益，为国家繁荣发展贡献力量。<\/li><\/ul>", "origExamHints": [], "origNormHints": [], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "补充爱国主义的三大规范定位（道德要求、政治原则和法律规范）、“爱骨肉同胞是试金石”以及高频真题点“五四精神（爱国、进步、民主、科学）”。", "beforeSnippet": "未提“道德要求、政治原则和法律规范”定位及真题常考的“五四精神”。", "afterSnippet": "补全爱国主义三重属性、“试金石”及五四精神内容与核心。", "revisedHtml": "<ul>\n  <li><ins><b>定位：<\/b>爱国主义是中华民族的民族心、民族魂，是调节个人与祖国关系的<b>道德要求、政治原则和法律规范<\/b>。<\/ins><\/li>\n  <li><b>基本内涵（四个“爱”）：<\/b><b>爱祖国的大好河山<\/b>，<b>爱自己的骨肉同胞<\/b><ins>（检验对祖国忠诚程度的试金石）<\/ins>，<b>爱祖国的灿烂文化<\/b>，<b>爱自己的国家<\/b>。<\/li>\n  <li><b>本质：<\/b>当代中国，爱国主义的本质就是<b>坚持爱国和爱党、爱社会主义高度统一<\/b>。<\/li>\n  <li><b>基本要求：<\/b>拥护国家基本制度，遵守宪法法律，维护国家安全和统一，捍卫国家利益，为国家繁荣发展贡献力量。<\/li>\n  <li><ins><b>【高频真题关联·五四精神】<\/b>（18春/24春）基本内容是<b>爱国、进步、民主、科学<\/b>，其中<b>爱国主义<\/b>是五四精神的核心。<\/ins><\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_23", "chapterId": "ch3", "chapterTitle": "五、中国精神：继承优良传统，弘扬中国精神", "chapterShort": "中国精神", "title": "如何做新时代忠诚爱国者", "hot": "S", "why": "2024春、2025春材料题常考。", "origHtml": "<ul class=\"\"><li><b>坚持爱国爱党爱社会主义相统一。<\/b><\/li><li><b>维护祖国统一和民族团结：<\/b>这是中华民族根本利益所在。<\/li><li><b>尊重和传承中华民族历史文化：<\/b>推动中华优秀传统文化创造性转化、创新性发展，反对历史虚无主义。<\/li><li><b>坚持立足中国又面向世界：<\/b>维护国家发展主体性，自觉维护国家安全，推动构建人类命运共同体。<\/li><\/ul>", "origExamHints": [], "origNormHints": [], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "补全高频细节：港澳繁荣稳定与“九二共识”、铸牢中华民族共同体意识、大历史观和正确党史观、以及核心概念“确立总体国家安全观”五句话。", "beforeSnippet": "第2条、第4条较简略，缺少“铸牢中华民族共同体意识”与“总体国家安全观”细目。", "afterSnippet": "补全中华民族共同体意识、大历史观及总体国家安全观核心内涵。", "revisedHtml": "<ul>\n  <li><b>坚持爱国爱党爱社会主义相统一<\/b>（当代中国爱国主义的本质）。<\/li>\n  <li><b>维护祖国统一和民族团结（中华民族根本利益所在）：<\/b><ins>保持港澳长期繁荣稳定，坚持一个中国原则和“九二共识”推进祖国完全统一；<b>铸牢中华民族共同体意识<\/b>，同分裂势力作斗争。<\/ins><\/li>\n  <li><b>尊重和传承中华民族历史文化：<\/b>推动中华优秀传统文化创造性转化、创新性发展，旗帜鲜明反对历史虚无主义，<ins>树立<b>大历史观和正确党史观<\/b><\/ins>。<\/li>\n  <li><b>坚持立足中国又面向世界：<\/b>维护国家发展主体性；自觉维护国家安全<ins>（<b>确立总体国家安全观<\/b>：以<b>人民安全<\/b>为宗旨，以<b>政治安全<\/b>为根本，以<b>经济安全<\/b>为基础，以军事科技文化社会安全为保障，以促进国际安全为依托）<\/ins>；推动构建<b>人类命运共同体<\/b>。<\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_24", "chapterId": "ch3", "chapterTitle": "五、中国精神：继承优良传统，弘扬中国精神", "chapterShort": "中国精神", "title": "改革创新", "hot": "A", "why": "2018秋考过，近年来可作为时代精神补充。", "origHtml": "<ul class=\"\"><li><b>改革开放是当代中国最鲜明的特色，创新是改革开放的生命。<\/b><\/li><li>改革创新是新时代的迫切要求：创新是推动人类社会发展的重要力量；创新能力是国际竞争新优势的集中体现；改革创新是赢得未来的必然要求。<\/li><li><b>做改革创新生力军：<\/b>树立改革创新的自觉意识，包括增强责任感、敢于突破陈规、大胆探索未知领域；增强改革创新的能力本领，包括夯实创新基础、培养创新思维、投身创新实践。<\/li><\/ul>", "origExamHints": [], "origNormHints": [], "hasRevision": false, "revTags": [], "revSummary": "", "beforeSnippet": "", "afterSnippet": "", "revisedHtml": "<ul class=\"\"><li><b>改革开放是当代中国最鲜明的特色，创新是改革开放的生命。<\/b><\/li><li>改革创新是新时代的迫切要求：创新是推动人类社会发展的重要力量；创新能力是国际竞争新优势的集中体现；改革创新是赢得未来的必然要求。<\/li><li><b>做改革创新生力军：<\/b>树立改革创新的自觉意识，包括增强责任感、敢于突破陈规、大胆探索未知领域；增强改革创新的能力本领，包括夯实创新基础、培养创新思维、投身创新实践。<\/li><\/ul>", "revisedHint": ""}, {"id": "t_25", "chapterId": "ch4", "chapterTitle": "六、价值观：明确价值要求，践行价值准则", "chapterShort": "价值观", "title": "价值观与核心价值观", "hot": "A", "why": "适合“如何理解核心价值观”题。", "origHtml": "<ul class=\"\"><li><b>价值观：<\/b>主体对客体有无价值、价值大小的立场和态度，是对价值及其相关内容的基本观点和看法。<\/li><li>价值观反映特定时代精神，体现鲜明民族特色，蕴含特定阶级立场。<\/li><li><b>核心价值观：<\/b>一定社会形态、社会性质的集中体现，在社会思想观念体系中处于主导地位，体现社会制度的阶级属性、社会运行的基本原则和社会发展的基本方向。<\/li><li>核心价值观是一个国家的重要稳定器，关系社会和谐稳定、国家长治久安。<\/li><\/ul>", "origExamHints": [], "origNormHints": [], "hasRevision": false, "revTags": [], "revSummary": "", "beforeSnippet": "", "afterSnippet": "", "revisedHtml": "<ul class=\"\"><li><b>价值观：<\/b>主体对客体有无价值、价值大小的立场和态度，是对价值及其相关内容的基本观点和看法。<\/li><li>价值观反映特定时代精神，体现鲜明民族特色，蕴含特定阶级立场。<\/li><li><b>核心价值观：<\/b>一定社会形态、社会性质的集中体现，在社会思想观念体系中处于主导地位，体现社会制度的阶级属性、社会运行的基本原则和社会发展的基本方向。<\/li><li>核心价值观是一个国家的重要稳定器，关系社会和谐稳定、国家长治久安。<\/li><\/ul>", "revisedHint": ""}, {"id": "t_26", "chapterId": "ch4", "chapterTitle": "六、价值观：明确价值要求，践行价值准则", "chapterShort": "价值观", "title": "社会主义核心价值观的基本内容", "hot": "S", "why": "2023秋等直接简答，必须一字不错。", "origHtml": "<ul class=\"\"><li><b>国家层面：<\/b>富强、民主、文明、和谐。<\/li><li><b>社会层面：<\/b>自由、平等、公正、法治。<\/li><li><b>个人层面：<\/b>爱国、敬业、诚信、友善。<\/li><\/ul>", "origExamHints": ["<b>答题提醒：<\/b>记忆：国四、社四、人四。"], "origNormHints": [], "hasRevision": true, "revTags": ["术语纠偏"], "revSummary": "核心纠偏：原网页第3条写为“个人层面”，2023版教材准确规范表述为“公民层面”（培育什么样的公民），同时补齐三个层面对应的设问。", "beforeSnippet": "“个人层面：爱国、敬业、诚信、友善。”", "afterSnippet": "纠偏为教材规范词“公民层面（培育什么样的公民）：爱国、敬业、诚信、友善。”", "revisedHtml": "<ul>\n  <li><b>国家层面<\/b><ins>（建设什么样的国家）<\/ins>：<b>富强、民主、文明、和谐<\/b>。<\/li>\n  <li><b>社会层面<\/b><ins>（建设什么样的社会）<\/ins>：<b>自由、平等、公正、法治<\/b>。<\/li>\n  <li><b><ins>公民层面<\/ins><\/b><ins>（培育什么样的公民）<\/ins>：<b>爱国、敬业、诚信、友善<\/b>。<\/li>\n<\/ul>", "revisedHint": "<b>答题提醒：<\/b>记忆“国四、社四、公四”。注意第三个层面按教材规范写为“<b>公民层面<\/b>”（避免写成“个人层面”）。"}, {"id": "t_27", "chapterId": "ch4", "chapterTitle": "六、价值观：明确价值要求，践行价值准则", "chapterShort": "价值观", "title": "社会主义核心价值观与核心价值体系", "hot": "A", "why": "可作为核心价值观题的扩展点。", "origHtml": "<ul class=\"\"><li>社会主义核心价值体系包括：马克思主义指导思想、中国特色社会主义共同理想、以爱国主义为核心的民族精神和以改革创新为核心的时代精神、社会主义荣辱观。<\/li><li>社会主义核心价值观是社会主义核心价值体系的精神内核，是社会主义核心价值体系的高度凝练和集中表达。<\/li><li>二者具有内在一致性，都体现社会主义意识形态的本质要求，是全面建成社会主义现代化强国的价值引领。<\/li><\/ul>", "origExamHints": [], "origNormHints": [], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "原网页表述主干准确但未加粗关键词，参照背诵资料补齐“紧密联系、互为依存、相辅相成”及“体现根本性质和基本特征、反映丰富内涵和实践要求”，并标注核心采分点便于挖空背诵。", "beforeSnippet": "概括三句（未标“紧密联系、互为依存、相辅相成”与“根本性质和基本特征”）。", "afterSnippet": "补全“紧密联系、互为依存、相辅相成”及“体现根本性质和基本特征”，加粗全部采分点。", "revisedHtml": "<ul>\n  <li><b>社会主义核心价值体系内容：<\/b><b>马克思主义指导思想<\/b>、<b>中国特色社会主义共同理想<\/b>、<b>以爱国主义为核心的民族精神和以改革创新为核心的时代精神<\/b>、<b>社会主义荣辱观<\/b>。<\/li>\n  <li><b>二者关系：<\/b><ins><b>紧密联系、互为依存、相辅相成<\/b>。<\/ins>社会主义核心价值观是社会主义核心价值体系的<b>精神内核<\/b>，<ins>体现了其根本性质和基本特征，反映了其丰富内涵和实践要求，<\/ins>是社会主义核心价值体系的<b>高度凝练和集中表达<\/b>。<\/li>\n  <li><b>内在一致性：<\/b>二者都体现社会主义意识形态的本质要求<ins>和社会主义制度在思想精神层面的质的规定性<\/ins>，是全面建成社会主义现代化强国的价值引领。<\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_28", "chapterId": "ch4", "chapterTitle": "六、价值观：明确价值要求，践行价值准则", "chapterShort": "价值观", "title": "社会主义核心价值观的重大意义", "hot": "A", "why": "可用于材料题，常与文化软实力、社会共识结合。", "origHtml": "<ul class=\"\"><li><b>坚持和发展中国特色社会主义的价值遵循。<\/b><\/li><li><b>提高国家文化软实力的迫切要求。<\/b><\/li><li><b>推进社会团结奋进的“最大公约数”。<\/b><\/li><\/ul>", "origExamHints": [], "origNormHints": [], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "原网页仅列三条标题，参照背诵资料为每条补一句核心展开，便于材料题扩写拿满分。", "beforeSnippet": "仅三条短句标题，无展开关键词。", "afterSnippet": "补入“四个自信”“文化软实力的灵魂和建设重点”“凝聚价值共识”等展开句。", "revisedHtml": "<ul>\n  <li><b>坚持和发展中国特色社会主义的价值遵循<\/b><ins>（坚守价值观立场，坚定“四个自信”）<\/ins>。<\/li>\n  <li><b>提高国家文化软实力的迫切要求<\/b><ins>（核心价值观是文化软实力的灵魂和建设重点，有利于掌握话语权、打破西方话语垄断）<\/ins>。<\/li>\n  <li><b>推进社会团结奋进的“最大公约数”<\/b><ins>（凝聚价值共识、整合社会意识、维系精神纽带）<\/ins>。<\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_29", "chapterId": "ch4", "chapterTitle": "六、价值观：明确价值要求，践行价值准则", "chapterShort": "价值观", "title": "社会主义核心价值观的显著特征", "hot": "S", "why": "2023秋、2024春、2025秋高频。", "origHtml": "<ul class=\"\"><li><b>先进性：<\/b>反映人类社会发展进步的价值理念。具体体现为：体现社会主义的本质属性；扎根中华优秀传统文化土壤；吸纳世界文明有益成果。<\/li><li><b>人民性：<\/b>彰显人民至上的价值立场。尊重人民群众历史主体地位，体现以人民为中心的价值导向。<\/li><li><b>真实性：<\/b>因真实可信而具有强大的道义力量。社会主义核心价值观不是空洞口号，而有制度和实践基础。<\/li><\/ul>", "origExamHints": ["<b>答题提醒：<\/b>简答先写“先进性、人民性、真实性”，再各补一句教材表述。"], "origNormHints": ["<b>教材规范：<\/b>不能只写“三性”。先进性对应“<b>反映人类社会发展进步的价值理念<\/b>”，人民性对应“<b>彰显人民至上的价值立场<\/b>”，真实性对应“<b>因真实可信而具有强大的道义力量<\/b>”。"], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "标明“人民性”是根本特性；在“真实性”中补全教材重点辨析——认清西方“普世价值”的理论虚伪性与实践虚伪性，以及中国倡导的“全人类共同价值”。", "beforeSnippet": "真实性未提“认清西方‘普世价值’的实质”与“全人类共同价值”。", "afterSnippet": "补全“人民性是根本特性”、西方“普世价值”双重虚伪性及“全人类共同价值”六词。", "revisedHtml": "<ul>\n  <li><b>先进性（反映人类社会发展进步的价值理念）：<\/b>体现社会主义的本质属性；扎根中华优秀传统文化土壤；吸纳世界文明有益成果。<\/li>\n  <li><b>人民性（彰显人民至上的价值立场，<ins>根本特性<\/ins>）：<\/b>尊重人民群众历史主体地位；体现以人民为中心的价值导向。<\/li>\n  <li><b>真实性（因真实可信而具有强大的道义力量）：<\/b>人民当家作主的社会主义制度奠定根本制度保障，注重内容与结果；<ins>要<b>认清西方“普世价值”的实质<\/b>（<b>理论上的虚伪性<\/b>和<b>实践上的虚伪性<\/b>）；中国倡导<b>和平、发展、公平、正义、民主、自由的全人类共同价值<\/b>，坚持求同存异、和而不同。<\/ins><\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_30", "chapterId": "ch4", "chapterTitle": "六、价值观：明确价值要求，践行价值准则", "chapterShort": "价值观", "title": "积极践行社会主义核心价值观", "hot": "S", "why": "2025春简答、2025秋材料题。", "origHtml": "<ul class=\"\"><li><b>扣好人生的扣子：<\/b>大学时期是价值观养成的关键阶段，要从现在做起、从自己做起。<\/li><li><b>勤学：<\/b>下得苦功夫，求得真学问。<\/li><li><b>修德：<\/b>加强道德修养，注重道德实践。<\/li><li><b>明辨：<\/b>善于明辨是非，善于决断选择。<\/li><li><b>笃实：<\/b>扎扎实实干事，踏踏实实做人。<\/li><li>既要目标高远、保持定力、不懈奋进，又要脚踏实地、严于律己、精益求精。<\/li><\/ul>", "origExamHints": ["<b>答题提醒：<\/b>题干问“要求”时写“扣好人生扣子 + 勤学修德明辨笃实”。"], "origNormHints": [], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "补全“扣好人生的扣子”中的“由易到难、由近及远”，并标出教材二级框题名“把社会主义核心价值观落细落小落实”及“增智/立身/正心/为功”对应关系。", "beforeSnippet": "未标出“落细落小落实”框题名与“由易到难、由近及远”。", "afterSnippet": "补齐“由易到难、由近及远”与“落细落小落实（勤学修德明辨笃实）”。", "revisedHtml": "<ul>\n  <li><b>扣好人生的扣子：<\/b>大学时期是价值观养成的关键阶段，坚持<ins><b>由易到难、由近及远<\/b>，<\/ins>从现在做起、从自己做起，将其变为日常行为准则和自觉奉行的信念。<\/li>\n  <li><ins><b>把社会主义核心价值观落细落小落实（八字要求）：<\/b><\/ins>\n    <br/>① <b>勤学<\/b>：下得苦功夫，求得真学问<ins>（勤学以增智）<\/ins>；\n    <br/>② <b>修德<\/b>：加强道德修养，注重道德实践<ins>（修德以立身，明大德、守公德、严私德）<\/ins>；\n    <br/>③ <b>明辨<\/b>：善于明辨是非，善于决断选择<ins>（明辨以正心）<\/ins>；\n    <br/>④ <b>笃实<\/b>：扎扎实实干事，踏踏实实做人<ins>（笃实以为功，知行合一）<\/ins>。<\/li>\n  <li><b>总要求：<\/b>既要目标高远、保持定力、不懈奋进，又要脚踏实地、严于律己、精益求精。<\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_31", "chapterId": "ch5", "chapterTitle": "七、道德：遵守道德规范，锤炼道德品格", "chapterShort": "道德", "title": "道德起源、本质、功能与作用", "hot": "A", "why": "功能与作用可能简答；道德本质可作为理论铺垫。", "origHtml": "<ul class=\"\"><li><b>道德起源：<\/b>劳动是首要前提，社会关系是客观条件，人的自我意识是主观条件。<\/li><li><b>道德本质：<\/b>反映社会经济关系的特殊意识形态；社会利益关系的特殊调节方式；一种实践精神。<\/li><li><b>道德功能：<\/b>认识功能、规范功能、调节功能是最基本的功能，此外还有激励、导向、教育等功能。<\/li><li><b>道德作用：<\/b>维系社会稳定、促进国家发展；巩固特定社会经济基础和上层建筑；激励人们改造客观世界和主观世界；提高人的精神境界，促进自我完善和全面发展。<\/li><\/ul>", "origExamHints": [], "origNormHints": [], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "补充道德定义，并在“道德作用”中补齐两处高频辨析采分点：先进道德的积极推动条件，以及反对“道德万能论”和“道德无用论”。", "beforeSnippet": "未写道德定义，且道德作用缺少“先进道德条件”与“反对道德万能论/无用论”。", "afterSnippet": "补全道德定义、作用性质辨析及反对“道德万能论”“道德无用论”。", "revisedHtml": "<ul>\n  <li><ins><b>道德定义：<\/b>一种特殊的社会意识形态，是以<b>善恶<\/b>为评价方式，主要依靠<b>社会舆论、传统习俗和内心信念<\/b>来发挥作用的行为规范的总和。<\/ins><\/li>\n  <li><b>道德起源：<\/b><b>劳动<\/b>是首要前提，<b>社会关系<\/b>是客观条件，<b>人的自我意识<\/b>是主观条件。<\/li>\n  <li><b>道德本质：<\/b>反映社会经济关系的特殊意识形态；社会利益关系的特殊调节方式；一种实践精神。<\/li>\n  <li><b>道德功能：<\/b><b>认识功能、规范功能、调节功能<\/b>是最基本的功能，此外还有激励、导向、教育等功能。<\/li>\n  <li><b>道德作用：<\/b>对社会——维系社会稳定、促进国家发展，巩固特定社会经济基础和上层建筑；对个人——激励改造客观和主观世界，提高精神境界、促进自我完善和全面发展。<ins><b>【辨析要点】<\/b>只有反映先进生产力发展要求和进步阶级利益的道德才起积极推动作用；要反对<b>“道德万能论”<\/b>和<b>“道德无用论”<\/b>。<\/ins><\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_32", "chapterId": "ch5", "chapterTitle": "七、道德：遵守道德规范，锤炼道德品格", "chapterShort": "道德", "title": "社会主义道德的核心与原则", "hot": "S", "why": "2023秋、2020秋等高频。", "origHtml": "<ul class=\"\"><li><b>核心：<\/b>为人民服务。<\/li><li><b>原则：<\/b>集体主义。<\/li><li>坚持以为人民服务为核心，是社会主义经济基础和人际关系的客观要求，是先进性要求和广泛性要求的统一。<\/li><li>坚持以集体主义为原则：集体主义强调国家利益、社会整体利益和个人利益的辩证统一；强调国家利益、社会整体利益高于个人利益；重视和保障个人正当利益。<\/li><li><b>集体主义层次：<\/b>最高层次是无私奉献、一心为公；较高层次是先公后私、先人后己；基本要求是顾全大局、遵纪守法、热爱祖国、诚实劳动。<\/li><\/ul>", "origExamHints": ["<b>答题提醒：<\/b>简答题至少写“核心为人民服务，原则集体主义”，再展开两三句。"], "origNormHints": ["<b>教材规范：<\/b>“社会主义道德观及其特征”这类题，按教材常用框架答：<b>核心是为人民服务，原则是集体主义<\/b>。"], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "为人民服务处补齐漏掉的“是社会主义市场经济健康发展的要求”一条；集体主义基本要求补全后半句“以正当合法的手段保障个人利益”。", "beforeSnippet": "为人民服务仅写经济基础和人际关系，漏“社会主义市场经济健康发展的要求”。", "afterSnippet": "补全市场经济健康发展要求及集体主义基本要求后半句。", "revisedHtml": "<ul>\n  <li><b>核心：<\/b><b>为人民服务<\/b>（社会主义道德区别和优越于其他社会形态道德的显著标志）。<\/li>\n  <li><b>原则：<\/b><b>集体主义<\/b>（调节社会利益关系的基本原则）。<\/li>\n  <li><b>为何以为人民服务为核心：<\/b>① 是<b>社会主义经济基础和人际关系<\/b>的客观要求；② <ins>是<b>社会主义市场经济健康发展<\/b>的要求；<\/ins>③ 是<b>先进性要求和广泛性要求<\/b>的统一。<\/li>\n  <li><b>集体主义核心内容：<\/b>强调国家利益、社会整体利益和个人利益的辩证统一；强调国家利益、社会整体利益高于个人利益；重视和保障个人正当利益。<\/li>\n  <li><b>集体主义三个层次：<\/b>最高层次——<b>无私奉献、一心为公<\/b>；较高层次——<b>先公后私、先人后己<\/b>；最基本道德要求——<b>顾全大局、遵纪守法、热爱祖国、诚实劳动<\/b>，<ins><b>以正当合法的手段保障个人利益<\/b><\/ins>。<\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_33", "chapterId": "ch5", "chapterTitle": "七、道德：遵守道德规范，锤炼道德品格", "chapterShort": "道德", "title": "中华传统美德基本精神", "hot": "S", "why": "2025春、2021秋等高频。", "origHtml": "<ul class=\"\"><li>重视整体利益，强调责任奉献。<\/li><li>推崇仁爱原则，注重以和为贵。<\/li><li>注重人伦关系，重视道德义务。<\/li><li>追求精神境界，向往理想人格。<\/li><li>强调道德修养，注重道德践履。<\/li><\/ul>", "origExamHints": [], "origNormHints": [], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "原5条基本精神逐字准确，参照背诵资料补齐高频连考的“中华传统美德的创造性转化和创新性发展（如何传承＋反对复古论和虚无论）”。", "beforeSnippet": "仅列出5条基本精神，未含“如何传承（双创）与反对复古论/虚无论”。", "afterSnippet": "保留5条原话，并补齐“创造性转化和创新性发展”三要点。", "revisedHtml": "<ul>\n  <li><b>五项基本精神：<\/b>① <b>重视整体利益，强调责任奉献<\/b>；② <b>推崇“仁爱”原则，注重以和为贵<\/b>；③ <b>注重人伦关系，重视道德义务<\/b>；④ <b>追求精神境界，向往理想人格<\/b>；⑤ <b>强调道德修养，注重道德践履<\/b>。<\/li>\n  <li><ins><b>【补充·创造性转化和创新性发展（如何传承）】<\/b>① <b>加强对中华传统美德的挖掘和阐发<\/b>（去粗取精、去伪存真，赋予时代内涵）；② <b>用中华传统美德滋养社会主义道德建设<\/b>；③ 反对<b>“复古论”<\/b>（照搬一切传统）和<b>“虚无论”<\/b>（全盘否定传统）。<\/ins><\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_34", "chapterId": "ch5", "chapterTitle": "七、道德：遵守道德规范，锤炼道德品格", "chapterShort": "道德", "title": "中国革命道德主要内容", "hot": "S", "why": "2025春、2025秋、2024春高频。", "origHtml": "<ul class=\"\"><li>为实现社会主义和共产主义的理想信念而奋斗。<\/li><li>全心全意为人民服务。<\/li><li>始终把革命利益放在首位。<\/li><li>树立社会新风，建立新型人际关系。<\/li><li>修身自律，保持节操。<\/li><\/ul>", "origExamHints": [], "origNormHints": [], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "原5条主要内容逐字准确，但考试（24春/25春/25秋/26春）常将“主要内容”与“当代价值”合并设问，故补齐“4个有利于”当代价值！", "beforeSnippet": "仅列5条主要内容，缺常捆绑考查的“中国革命道德的当代价值”。", "afterSnippet": "保留5条主要内容，并补全“四个有利于”当代价值与青年发扬路径。", "revisedHtml": "<ul>\n  <li><b>五项主要内容：<\/b>① <b>为实现社会主义和共产主义的理想信念而奋斗<\/b><ins>（贯穿始终的一根红线）<\/ins>；② <b>全心全意为人民服务<\/b><ins>（根本要求）<\/ins>；③ <b>始终把革命利益放在首位<\/b>；④ <b>树立社会新风，建立新型人际关系<\/b>；⑤ <b>修身自律，保持节操<\/b>。<\/li>\n  <li><ins><b>【必背补全·当代价值（四个“有利于”）】<\/b>① <b>有利于加强和巩固社会主义和共产主义的理想信念<\/b>；② <b>有利于培育和践行社会主义核心价值观<\/b>；③ <b>有利于引导人们树立正确的道德观<\/b>；④ <b>有利于培育良好的社会道德风尚<\/b>。<\/ins><\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_35", "chapterId": "ch5", "chapterTitle": "七、道德：遵守道德规范，锤炼道德品格", "chapterShort": "道德", "title": "投身崇德向善的道德实践", "hot": "A", "why": "可能以“社会公德/职业道德/家庭美德/个人品德”形式考。", "origHtml": "<ul class=\"\"><li><b>社会公德：<\/b>文明礼貌、助人为乐、爱护公物、保护环境、遵纪守法。<\/li><li><b>职业道德：<\/b>爱岗敬业、诚实守信、办事公道、热情服务、奉献社会。<\/li><li><b>家庭美德：<\/b>尊老爱幼、男女平等、夫妻和睦、勤俭持家、邻里互助。<\/li><li><b>个人品德：<\/b>爱国奉献、明礼遵规、勤劳善良、宽厚正直、自强自律。<\/li><li><b>网络道德：<\/b>正确使用网络工具，加强网络文明自律，营造良好网络道德环境。<\/li><\/ul>", "origExamHints": [], "origNormHints": [], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "原网页四德20字规范均已准确符合2023版教材，参照背诵资料补充高频细目：公共生活四特征、奉献社会为职业道德最高层次、恋爱三规范及家庭家教家风。", "beforeSnippet": "仅列四德20字及网络道德，未附公共生活四性、恋爱三规范等常考细目。", "afterSnippet": "保留精准20字规范，补全公共生活四性、职业道德最高层次与恋爱三规范。", "revisedHtml": "<ul>\n  <li><b>社会公德：<\/b><b>文明礼貌、助人为乐、爱护公物、保护环境、遵纪守法<\/b><ins>（公共生活四特征：<b>广泛性、开放性、复杂性、多样性<\/b>）<\/ins>。<\/li>\n  <li><b>职业道德：<\/b><b>爱岗敬业、诚实守信、办事公道、热情服务、奉献社会<\/b><ins>（其中<b>奉献社会<\/b>是最高层次要求；树立“劳动最光荣、最崇高、最伟大、最美丽”观念）<\/ins>。<\/li>\n  <li><b>家庭美德：<\/b><b>尊老爱幼、男女平等、夫妻和睦、勤俭持家、邻里互助<\/b><ins>（注重家庭、注重家教、注重家风；恋爱三规范：<b>尊重人格平等、自觉承担责任、文明相亲相爱<\/b>）<\/ins>。<\/li>\n  <li><b>个人品德：<\/b><b>爱国奉献、明礼遵规、勤劳善良、宽厚正直、自强自律<\/b>。<\/li>\n  <li><b>网络道德：<\/b><b>正确使用网络工具<\/b>，<b>加强网络文明自律<\/b>，<b>营造良好网络道德环境<\/b>。<\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_36", "chapterId": "ch5", "chapterTitle": "七、道德：遵守道德规范，锤炼道德品格", "chapterShort": "道德", "title": "涵养高尚道德品格与积极社会风尚", "hot": "B", "why": "复习提纲中出现，作为补充。", "origHtml": "<ul class=\"\"><li>形成正确的道德认知和道德判断。<\/li><li>激发正向的道德认同和道德情感。<\/li><li>强化坚定的道德意志和道德信念。<\/li><li>向道德模范学习，参与志愿服务活动。<\/li><li>积极引领社会风尚：知荣辱、讲正气、作奉献、促和谐。<\/li><\/ul>", "origExamHints": [], "origNormHints": [], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "补齐教材重点框“道德修养的五种正确方法（学思并重、省察克治、慎独自律、知行合一、积善成德）”和“志愿服务精神（奉献、友爱、互助、进步）”。", "beforeSnippet": "仅列知情意三点与学模范、志愿服务，缺道德修养五法与志愿服务精神。", "afterSnippet": "补全道德修养五种正确方法与志愿服务精神（奉献是精髓）。", "revisedHtml": "<ul>\n  <li><b>涵养高尚道德品格（知—情—意）：<\/b>形成正确的<b>道德认知和道德判断<\/b>；激发正向的<b>道德认同和道德情感<\/b>；强化坚定的<b>道德意志和道德信念<\/b>。<\/li>\n  <li><ins><b>【补充·道德修养五种正确方法】<\/b>（19春考过）<b>学思并重<\/b>、<b>省察克治<\/b>、<b>慎独自律<\/b>、<b>知行合一<\/b>、<b>积善成德<\/b>。<\/ins><\/li>\n  <li><b>道德修养重在践行：<\/b>向道德模范学习；参与志愿服务活动<ins>（志愿服务精神：<b>奉献、友爱、互助、进步<\/b>，其中<b>奉献精神<\/b>是精髓）<\/ins>。<\/li>\n  <li><b>积极引领社会风尚：<\/b>促成<b>知荣辱、讲正气、作奉献、促和谐<\/b>的社会风尚。<\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_37", "chapterId": "ch6", "chapterTitle": "八、法治：学习法治思想，提升法治素养", "chapterShort": "法治", "title": "法律含义、本质特征与运行", "hot": "A", "why": "2024春简答、2025秋材料。", "origHtml": "<ul class=\"\"><li><b>法律含义：<\/b>法律是由国家制定或认可并由国家强制力保证实施的，反映由特定社会物质生活条件所决定的统治阶级意志的规范体系。<\/li><li><b>我国社会主义法律本质特征：<\/b>体现党的主张和人民意志的统一；具有科学性和先进性；是中国特色社会主义建设的重要保障。<\/li><li><b>法律运行：<\/b>法律制定、法律执行、法律适用、法律遵守。<\/li><li><b>运行地位：<\/b>科学立法是前提，严格执法是关键，公正司法是重点，全民守法是基础。<\/li><\/ul>", "origExamHints": [], "origNormHints": ["<b>教材规范：<\/b>法律运行的教材规范表述是：<b>法律制定、法律执行、法律适用、法律遵守<\/b>；答题时可括注为立法、执法、司法、守法。"], "hasRevision": true, "revTags": ["易混区分", "采分点补全"], "revSummary": "核心纠偏：原网页把“十六字方针定位（前提/关键/重点/基础）”混写成了“法律运行四环节地位”！现严格区分二者，并补齐25秋真题刚考过的“社会主义法律社会作用（五位一体）”。", "beforeSnippet": "“运行地位：科学立法是前提，严格执法是关键，公正司法是重点，全民守法是基础。”（将十六字方针定位混作法律运行环节地位）", "afterSnippet": "严格区分“法律运行四环节地位（起始关键/重要环节/专门活动/基本途径）”与“十六字方针定位”，并补全法律社会作用（五位一体）。", "revisedHtml": "<ul>\n  <li><b>法律含义：<\/b>法律是由<b>国家制定或认可<\/b>并由<b>国家强制力<\/b>保证实施的，反映由特定<b>社会物质生活条件<\/b>所决定的<b>统治阶级意志<\/b>的规范体系。<\/li>\n  <li><b>我国社会主义法律本质特征：<\/b>① <b>体现党的主张和人民意志的统一<\/b><ins>（最本质特征，阶级性与人民性统一）<\/ins>；② <b>具有科学性和先进性<\/b>；③ <b>是中国特色社会主义建设的重要保障<\/b><ins>（即<b>社会作用<\/b>，25秋考过：保障<b>经济、政治、文化、社会、生态文明<\/b>“五位一体”建设）<\/ins>。<\/li>\n  <li><b>法律运行四环节及其精准定位（立、执、司、守）：<\/b>\n    <br/>① <b>法律制定（立法）<\/b>——<ins>法律运行的<b>起始性和关键性环节<\/b><\/ins>；\n    <br/>② <b>法律执行（执法）<\/b>——<ins>行政执法是法律实施和实现的<b>重要环节<\/b><\/ins>；\n    <br/>③ <b>法律适用（司法）<\/b>——<ins>司法机关依法处理案件的<b>专门活动<\/b><\/ins>；\n    <br/>④ <b>法律遵守（守法）<\/b>——<ins>法律实施和实现的<b>基本途径<\/b><\/ins>。<\/li>\n  <li><ins><b>【易混区分】<\/b>“<b>科学立法（前提）、严格执法（关键）、公正司法（重点）、全民守法（基础）<\/b>”是<b>全面依法治国十六字方针<\/b>的定位，切勿与上面“法律运行四环节定位”混写！<\/ins><\/li>\n<\/ul>", "revisedHint": "<b>教材规范与避坑：<\/b>法律运行四环节写“法律制定、法律执行、法律适用、法律遵守”（定位：起始关键/重要环节/专门活动/基本途径）；十六字方针才对应“前提/关键/重点/基础”。"}, {"id": "t_38", "chapterId": "ch6", "chapterTitle": "八、法治：学习法治思想，提升法治素养", "chapterShort": "法治", "title": "习近平法治思想核心要义：十一个坚持", "hot": "A", "why": "一般不要求全展开，但“看看熟”很重要。", "origHtml": "<ul class=\"\"><li>坚持党对全面依法治国的领导。<\/li><li>坚持以人民为中心。<\/li><li>坚持中国特色社会主义法治道路。<\/li><li>坚持依宪治国、依宪执政。<\/li><li>坚持在法治轨道上推进国家治理体系和治理能力现代化。<\/li><li>坚持建设中国特色社会主义法治体系。<\/li><li>坚持依法治国、依法执政、依法行政共同推进，法治国家、法治政府、法治社会一体建设。<\/li><li>坚持全面推进科学立法、严格执法、公正司法、全民守法。<\/li><li>坚持统筹推进国内法治和涉外法治。<\/li><li>坚持建设德才兼备的高素质法治工作队伍。<\/li><li>坚持抓住领导干部这个“关键少数”。<\/li><\/ul>", "origExamHints": ["<b>答题提醒：<\/b>通常不必逐条背死，但法治材料题中可引用“党领导、人民中心、中国特色法治道路、依宪治国”。"], "origNormHints": [], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "原11条逐字准确，补充习近平法治思想的地位意义（2020年确立、根本遵循）和“六个方面”结构化分组记忆法，背起来更轻松。", "beforeSnippet": "直接平铺11条，无地位总述与逻辑分组。", "afterSnippet": "补全地位总述，并将11条按“政治方向/战略地位/工作布局/主要任务/重大关系/重要保障”六组归类。", "revisedHtml": "<ul>\n  <li><ins><b>地位与意义：<\/b>2020年11月确立为<b>全面依法治国的指导思想和根本遵循<\/b>，是<b>马克思主义法治理论中国化时代化的最新成果<\/b>。<\/ins><\/li>\n  <li><ins><b>【政治方向 ①-③】<\/b><\/ins>① <b>坚持党对全面依法治国的领导<\/b>；② <b>坚持以人民为中心<\/b>；③ <b>坚持中国特色社会主义法治道路<\/b>。<\/li>\n  <li><ins><b>【战略地位 ④-⑤】<\/b><\/ins>④ <b>坚持依宪治国、依宪执政<\/b>；⑤ <b>坚持在法治轨道上推进国家治理体系和治理能力现代化<\/b>。<\/li>\n  <li><ins><b>【工作布局 ⑥-⑦】<\/b><\/ins>⑥ <b>坚持建设中国特色社会主义法治体系<\/b>；⑦ <b>坚持依法治国、依法执政、依法行政共同推进，法治国家、法治政府、法治社会一体建设<\/b>。<\/li>\n  <li><ins><b>【主要任务 ⑧】<\/b><\/ins>⑧ <b>坚持全面推进科学立法、严格执法、公正司法、全民守法<\/b>。<\/li>\n  <li><ins><b>【重大关系 ⑨】<\/b><\/ins>⑨ <b>坚持统筹推进国内法治和涉外法治<\/b>。<\/li>\n  <li><ins><b>【重要保障 ⑩-⑪】<\/b><\/ins>⑩ <b>坚持建设德才兼备的高素质法治工作队伍<\/b>；⑪ <b>坚持抓住领导干部这个“关键少数”<\/b>。<\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_39", "chapterId": "ch6", "chapterTitle": "八、法治：学习法治思想，提升法治素养", "chapterShort": "法治", "title": "中国特色社会主义法治道路与法治中国", "hot": "A", "why": "2023秋有中国特色社会主义法治道路相关题。", "origHtml": "<ul class=\"\"><li><b>为什么走中国特色社会主义法治道路：<\/b>历史的必然结论；由我国社会主义国家性质决定；立足我国基本国情的必然选择。<\/li><li><b>必须遵循的原则：<\/b>坚持中国共产党的领导；坚持人民主体地位；坚持法律面前人人平等；坚持依法治国和以德治国相结合；坚持从中国实际出发。<\/li><li><b>建设法治中国：<\/b>建设中国特色社会主义法治体系；坚持依法治国、依法执政、依法行政共同推进，法治国家、法治政府、法治社会一体建设；坚持全面推进科学立法、严格执法、公正司法、全民守法。<\/li><li><b>中国特色社会主义法治体系：<\/b>完备的法律规范体系、高效的法治实施体系、严密的法治监督体系、有力的法治保障体系、完善的党内法规体系。<\/li><\/ul>", "origExamHints": [], "origNormHints": ["<b>教材规范：<\/b>中国特色社会主义法治体系应写为：<b>完备的法律规范体系、高效的法治实施体系、严密的法治监督体系、有力的法治保障体系、完善的党内法规体系<\/b>。"], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "原四大主干准确，补齐高频细节：五大体系各自定位、法治国家/政府/社会一体建设定位、“依法治国和以德治国相结合”三点贯彻路径，以及明辨点“党大还是法大是伪命题”。", "beforeSnippet": "缺五大体系与一体建设的精准定位词、德法结合三路径及“党大还是法大”辨析。", "afterSnippet": "补全“目标/重点/基础”等精准定位词、德法结合三路径与“党大还是法大是伪命题”。", "revisedHtml": "<ul>\n  <li><b>为什么走中国特色社会主义法治道路（三必然）：<\/b><b>历史的必然结论<\/b>；由我国<b>社会主义国家性质<\/b>决定；立足我国<b>基本国情<\/b>的必然选择。<\/li>\n  <li><b>必须遵循的五项原则：<\/b>① <b>坚持中国共产党的领导<\/b><ins>（社会主义法治最根本的保证；<b>“党大还是法大”是伪命题，“权大还是法大”才是真命题<\/b>）<\/ins>；② <b>坚持人民主体地位<\/b>；③ <b>坚持法律面前人人平等<\/b><ins>（平等是基本属性：违法必究、非歧视）<\/ins>；④ <b>坚持依法治国和以德治国相结合<\/b><ins>（三贯彻：强化道德支撑、法治承载道德理念、法治整治失德问题）<\/ins>；⑤ <b>坚持从中国实际出发<\/b>。<\/li>\n  <li><b>中国特色社会主义法治体系（总抓手·五大体系）：<\/b><b>完备的法律规范体系<\/b><ins>（前提）<\/ins>、<b>高效的法治实施体系<\/b><ins>（重点）<\/ins>、<b>严密的法治监督体系<\/b><ins>（重要保障）<\/ins>、<b>有力的法治保障体系<\/b><ins>（重要依托）<\/ins>、<b>完善的党内法规体系<\/b><ins>（本质要求）<\/ins>。<\/li>\n  <li><b>共同推进、一体建设与十六字方针：<\/b>依法治国、依法执政、依法行政共同推进；<ins><b>法治国家（目标）、法治政府（重点/主体工程）、法治社会（基础/基础工程）<\/b><\/ins>一体建设；全面推进<b>科学立法（前提）、严格执法（关键）、公正司法（重点）、全民守法（基础）<\/b>。<\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_40", "chapterId": "ch6", "chapterTitle": "八、法治：学习法治思想，提升法治素养", "chapterShort": "法治", "title": "宪法地位和作用", "hot": "S", "why": "2023秋、2025春材料题，2025秋简答相关。", "origHtml": "<ul class=\"\"><li><b>宪法地位：<\/b>宪法是国家的根本法，是党和人民意志的集中体现。<\/li><li>宪法是国家各项制度和法律法规的总依据。<\/li><li>宪法规定了国家的根本制度。<\/li><li>宪法是治国安邦的总章程，是中国特色社会主义法律体系的核心，在全面依法治国中具有突出地位和重要作用。<\/li><li>宪法是实现国家认同、凝聚社会共识、促进个人发展的基本准则，是维系国家和民族凝聚力的根本纽带。<\/li><li><b>宪法作用：<\/b>确立国家根本制度；保障公民基本权利；规范国家权力运行；维护国家法制统一和社会秩序。<\/li><\/ul>", "origExamHints": ["<b>答题提醒：<\/b>问“地位”写根本法、总依据、根本制度、总章程/核心；问“作用”写制度、权利、权力、秩序。"], "origNormHints": ["<b>教材规范：<\/b>宪法地位不要只写“根本法”。完整答法可写：<b>国家根本法、党和人民意志集中体现、国家各项制度和法律法规总依据、规定国家根本制度、治国安邦总章程、中国特色社会主义法律体系核心<\/b>。"], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "补全“最高法律地位、法律权威、法律效力”及宪法序言效力，并重点补齐21秋/25春真题＋课后思考题压轴难点：“我国司法判决为何一般不直接援引宪法？为什么说宪法绝不是‘闲法’？”", "beforeSnippet": "缺少“最高法律地位/权威/效力”与真题难点“司法为何一般不直接援引宪法/宪法非闲法”。", "afterSnippet": "补全三最高＋宪法序言效力，新增“司法不直接援引宪法原因＋驳斥闲法说”完整采分点。", "revisedHtml": "<ul>\n  <li><b>宪法地位：<\/b>① 宪法是<b>国家的根本法<\/b>，是<b>治国安邦的总章程<\/b>，是<b>党和人民意志的集中体现<\/b>；② 是<b>国家各项制度和法律法规的总依据<\/b>，在中国特色社会主义法律体系中居于核心地位，<ins>具有<b>最高的法律地位、法律权威、法律效力<\/b>（宪法序言同具最高法律效力）<\/ins>；③ 规定了国家的<b>根本制度<\/b>；④ 是实现国家认同、凝聚社会共识、促进个人发展的基本准则，维系国家民族凝聚力的根本纽带。<\/li>\n  <li><b>宪法作用：<\/b>确立国家根本制度（政治与制度保障）；<b>规范国家权力运行<\/b>；<b>保障公民基本权利<\/b>；维护国家法制统一和社会秩序。<\/li>\n  <li><ins><b>【高频难点补全·司法为何一般不直接援引宪法？宪法绝非“闲法”！】<\/b>（21秋/25春真题）\n    <br/>① <b>为何一般不直接援引：<\/b>一是宪法具有高度概括性、纲领性和原则性，一般不直接设定具体构成要件和法律责任，需通过<b>具体部门法<\/b>加以具体化，适用部门法即间接实施宪法；二是<b>宪法解释权和监督权专属全国人大及其常委会<\/b>，法院无权自行解释宪法或审查违宪。\n    <br/>② <b>为何绝非“闲法”：<\/b>宪法是“母法”和一切部门法总依据，从出生到终老全面保障公民基本权利，并通过备案审查、合宪性审查与约束公权力时刻保护公民。<\/ins><\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_41", "chapterId": "ch6", "chapterTitle": "八、法治：学习法治思想，提升法治素养", "chapterShort": "法治", "title": "宪法基本原则与实施监督", "hot": "S", "why": "2025秋简答、2023秋材料。", "origHtml": "<ul class=\"\"><li><b>宪法基本原则：<\/b>党的领导原则、人民当家作主原则、尊重和保障人权原则、社会主义法治原则、民主集中制原则。<\/li><li><b>加强宪法实施：<\/b>坚持依宪治国、依宪执政，维护宪法权威和尊严。<\/li><li><b>宪法监督：<\/b>推进合宪性审查，加强备案审查制度和能力建设，依法纠正和撤销违反宪法法律的规范性文件。<\/li><\/ul>", "origExamHints": [], "origNormHints": [], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "原5项基本原则完全准确（2023版“人民当家作主原则”），但“加强宪法实施”与“宪法监督”过于简略；现按教材补全“三坚持（实施）”与“四健全（监督）”。", "beforeSnippet": "宪法实施与监督各仅一句话，缺“三坚持”“四健全”及“有件必备、有备必审、有错必纠”。", "afterSnippet": "保留精准五原则，补齐宪法实施“三坚持”与宪法监督“四健全”教材框题。", "revisedHtml": "<ul>\n  <li><b>宪法基本原则（5项）：<\/b><b>党的领导原则<\/b>、<b>人民当家作主原则<\/b>、<b>尊重和保障人权原则<\/b>、<b>社会主义法治原则<\/b>、<b>民主集中制原则<\/b>。<\/li>\n  <li><b>加强宪法实施<ins>（三坚持）<\/ins>：<\/b><ins>① <b>坚持依宪执政<\/b>（党带头尊崇执行宪法、在宪法法律范围内活动）；② <b>坚持依法立法<\/b>（任何立法不得与宪法抵触）；③ <b>坚持严格执法<\/b>（行政机关依宪施政、依法行政，司法机关依法独立公正司法）。<\/ins><\/li>\n  <li><b>完善宪法监督<ins>（四健全）<\/ins>：<\/b><ins>① <b>健全人大工作机制<\/b>；② <b>健全宪法解释机制<\/b>（全国人大常委会行使宪法解释权）；③ <b>健全备案审查机制<\/b>（做到<b>有件必备、有备必审、有错必纠<\/b>）；④ <b>健全合宪性审查机制<\/b>（依法纠正和撤销违宪规定）。<\/ins><\/li>\n<\/ul>", "revisedHint": ""}, {"id": "t_42", "chapterId": "ch6", "chapterTitle": "八、法治：学习法治思想，提升法治素养", "chapterShort": "法治", "title": "法治思维基本内容", "hot": "S", "why": "2023秋、2025春高频简答。", "origHtml": "<ul class=\"\"><li><b>法律至上。<\/b><\/li><li><b>权力制约。<\/b><\/li><li><b>公平正义。<\/b><\/li><li><b>权利保障。<\/b><\/li><li><b>程序正当。<\/b><\/li><\/ul>", "origExamHints": ["<b>答题提醒：<\/b>这题不要展开太散，五个词先写对。"], "origNormHints": [], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "原网页仅列出5个标题词，未展开各自必考细目（如权力制约四要求、权利保障四防线、程序正当五特征等），也缺“法治思维的内涵”，材料题与细化简答易丢分；现全部补全！", "beforeSnippet": "仅列“法律至上、权力制约、公平正义、权利保障、程序正当”五个词，无展开细目。", "afterSnippet": "补全法治思维四层内涵，以及五大内容各自的下属教材标准采分点。", "revisedHtml": "<ul>\n  <li><ins><b>【补充·法治思维内涵】<\/b>以法治价值和精神为导向，运用法律原则、规则、方法思考和处理问题的思维模式，包含<b>正当性思维、规范思维、逻辑思维、科学思维<\/b>四层含义。<\/ins><\/li>\n  <li><b>法律至上：<\/b><ins>法律在国家社会所有规范中地位最高、效力最广、强制力最大，具体表现为<b>普遍适用、优先适用、不可违反<\/b>。<\/ins><\/li>\n  <li><b>权力制约：<\/b><ins>国家机关权力受法律规制和约束，包括<b>权力由法定、有权必有责、用权受监督、违法受追究<\/b>四项要求。<\/ins><\/li>\n  <li><b>公平正义：<\/b><ins>包括<b>权利公平、机会公平、规则公平、救济公平<\/b>。<\/ins><\/li>\n  <li><b>权利保障：<\/b><ins>包括<b>宪法保障（前提和基础）、立法保障（重要条件）、行政保障（关键环节）、司法保障（最后防线）<\/b>。<\/ins><\/li>\n  <li><b>程序正当：<\/b><ins>表现为程序的<b>合法性、中立性、参与性、公开性、时限性<\/b>。<\/ins><\/li>\n<\/ul>", "revisedHint": "<b>答题提醒：<\/b>简答题先把五个主词写对，再把每个词背后的4–5个小词一并写出，稳拿满分！"}, {"id": "t_43", "chapterId": "ch6", "chapterTitle": "八、法治：学习法治思想，提升法治素养", "chapterShort": "法治", "title": "法律权利与法律义务", "hot": "A", "why": "与宪法、人身权利、正当行使权利材料结合。", "origHtml": "<ul class=\"\"><li><b>公民基本权利：<\/b>政治权利、宗教信仰自由、人身权利、财产权利、社会经济权利、文化教育权利等。<\/li><li><b>公民基本义务：<\/b>维护国家统一和民族团结；遵守宪法和法律；维护祖国安全、荣誉和利益；依法服兵役；依法纳税。<\/li><li><b>权利义务关系：<\/b>法律权利与法律义务相互依存、相互贯通，具有统一性；二者的具体设定具有一致性；权利义务的实现体现公平正义。<\/li><li><b>正当行使权利：<\/b>权利行使目的具有正当性；权利行使有必要限度；权利行使方式符合法律要求；权利行使遵循正当程序。<\/li><\/ul>", "origExamHints": [], "origNormHints": ["<b>教材规范：<\/b>正当行使权利不要只写“依法行使”，应写：<b>目的正当、限度必要、方式合法、程序正当<\/b>。"], "hasRevision": true, "revTags": ["术语纠偏", "采分点补全"], "revSummary": "将“权利行使方式符合法律要求”规范为教材原词“方式的法定性”；规范“权利义务关系”四点核心表述；重点补全24春真题“人身权利5细目＋人格尊严5项（含人肉搜索违法）”、言论自由“七个不得”及三大法律责任！", "beforeSnippet": "权利义务关系表述偏散；“方式符合法律要求”非规范词；缺人身权利5项、言论自由边界及三大责任。", "afterSnippet": "规范“方式法定性”与权利义务四点关系，补全人身权利细分、言论自由边界与三大法律责任。", "revisedHtml": "<ul>\n  <li><b>公民六大基本权利：<\/b>政治权利、宗教信仰自由、<b>人身权利<\/b>、财产权利、社会经济权利、文化教育权利。\n    <br/><ins><b>【24春真题必背·人身权利5项】<\/b>① <b>生命健康权<\/b>；② <b>人身自由权<\/b>；③ <b>人格尊严权<\/b>（<b>姓名权、肖像权、名誉权、荣誉权、隐私权<\/b>；“人肉搜索/开盒”属违法侵权）；④ <b>住宅安全权<\/b>；⑤ <b>通信自由权<\/b>。<\/ins><\/li>\n  <li><b>公民五大基本义务：<\/b>维护国家统一和民族团结；遵守宪法和法律；维护祖国安全、荣誉和利益；依法服兵役；依法纳税。<\/li>\n  <li><b>权利与义务的关系（“没有无义务的权利，也没有无权利的义务”）：<\/b><ins>① <b>不可分割、相互依存<\/b>（人人既是权利主体又是义务主体）；② <b>互为条件、互为根据<\/b>（权利实现以义务履行为条件，义务设定和履行以权利行使为根据）；③ <b>平等性与一致性<\/b>；④ <b>复合性<\/b>（如劳动和受教育既是权利又是义务）；⑤ 珍惜自己权利并<b>尊重他人权利<\/b>。<\/ins><\/li>\n  <li><b>依法行使法律权利（四要件）：<\/b>① <b>目的的正当性<\/b>；② <b>必要限度<\/b><ins>（不得损害国家、社会、集体利益和他人合法自由权利）<\/ins>；③ <b>方式的<ins>法定性<\/ins><\/b>；④ <b>正当程序<\/b>。<ins>（<b>言论自由非绝对<\/b>，严守“七个不得”，不得侮辱诽谤他人与英烈名誉、不得泄露隐私等。）<\/ins><\/li>\n  <li><ins><b>【补充·违反法定义务的三大法律责任】<\/b><b>民事责任<\/b>、<b>行政责任<\/b>（行政处罚与行政处分）、<b>刑事责任<\/b>（最严厉）。<\/ins><\/li>\n<\/ul>", "revisedHint": "<b>教材规范：<\/b>依法行使权利四要件准确表述为：<b>目的的正当性、必要限度、方式的法定性、正当程序<\/b>。"}, {"id": "t_44", "chapterId": "ch6", "chapterTitle": "八、法治：学习法治思想，提升法治素养", "chapterShort": "法治", "title": "提高法治素养", "hot": "S", "why": "2024春、2025秋材料题。", "origHtml": "<ul class=\"\"><li><b>尊重法律权威：<\/b>信仰法律、遵守法律、服从法律、维护法律。<\/li><li><b>学习法律知识：<\/b>了解法律基本知识，参与法治实践。<\/li><li><b>养成守法习惯：<\/b>增强规则意识，守住法律底线。<\/li><li><b>提高用法能力：<\/b>依法维护自身权利和社会公共利益。<\/li><\/ul>", "origExamHints": ["<b>答题提醒：<\/b>材料题遇到典型案例或最高法案例，最后常落脚“尊法学法守法用法”。"], "origNormHints": ["<b>教材规范：<\/b>本课程对应章节统一使用“<b>法治素养<\/b>”，不要写成“法制素养”。"], "hasRevision": true, "revTags": ["采分点补全"], "revSummary": "在“学习法律知识”补齐“参与法治实践三大有效途径”，在“提高用法能力”补齐高频金句“遇事找法、解决问题用法、化解矛盾靠法”与五种维权途径（24春/25秋/26春连续压轴）。", "beforeSnippet": "“参与法治实践”未展开具体途径；“提高用法能力”缺“遇事找法、解决问题用法、化解矛盾靠法”。", "afterSnippet": "补全法治实践三大途径与“遇事找法/用法/靠法”及五种维权途径。", "revisedHtml": "<ul>\n  <li><b>尊重法律权威：<\/b>做到<b>信仰法律、遵守法律、服从法律、维护法律<\/b>（法律权威源自人民内心拥护和真诚信仰）。<\/li>\n  <li><b>学习法律知识：<\/b>既学具体法律法规，也学法律原理原则；<ins>积极<b>参与法治实践<\/b>（三大途径：① <b>参与立法讨论<\/b>；② <b>旁听司法审判<\/b>；③ <b>参与校园法治文化活动<\/b>）<\/ins>。<\/li>\n  <li><b>养成守法习惯：<\/b><b>增强规则意识<\/b>，<b>守住法律底线<\/b>（形成底线思维）。<\/li>\n  <li><b>提高用法能力：<\/b>依法<b>维护自身权利<\/b><ins>（做到<b>遇事找法、解决问题用法、化解矛盾靠法<\/b>，善于通过协商、和解、调解、仲裁、诉讼等途径理性维权）<\/ins>和<b>维护社会公共利益<\/b>。<\/li>\n<\/ul>", "revisedHint": ""}], "templates": [{"id": "tpl_1", "title": "模板1：青年奋斗/志愿服务/张桂梅类", "html": "<p><b>可定位：<\/b>理想信念作用、个人理想与社会理想、成就出彩人生、时代新人、爱国主义。<\/p><ol>\n<li>坚定理想信念：昭示目标、催生动力、提供支柱、提高境界。<\/li>\n<li>把个人理想融入社会理想：以社会理想为指引，在实现社会理想中实现个人理想。<\/li>\n<li>成就出彩人生：与历史同向、与祖国同行、与人民同在，在实践和奋斗中创造价值。<\/li>\n<li>厚植家国情怀：坚持爱国爱党爱社会主义相统一，维护祖国统一和民族团结，传承历史文化，立足中国又面向世界。<\/li>\n<\/ol>"}, {"id": "tpl_2", "title": "模板2：抗战精神/建党精神/中国精神类", "html": "<p><b>可定位：<\/b>中国精神丰富内涵、伟大建党精神、中国精神磅礴伟力、爱国主义。<\/p><ol>\n<li>中国精神包括伟大创造精神、伟大奋斗精神、伟大团结精神、伟大梦想精神。<\/li>\n<li>伟大建党精神：坚持真理、坚守理想；践行初心、担当使命；不怕牺牲、英勇斗争；对党忠诚、不负人民。<\/li>\n<li>中国精神是凝聚中国力量的精神纽带、激发创新创造的精神动力、推进复兴伟业的精神支柱。<\/li>\n<li>青年应把爱国情、强国志、报国行统一起来，在奋斗中承担使命。<\/li>\n<\/ol>"}, {"id": "tpl_3", "title": "模板3：宪法/法院案例/英烈保护/言论自由类", "html": "<p><b>可定位：<\/b>宪法地位作用、法治思维、正当行使权利、提高法治素养。<\/p><ol>\n<li>宪法是国家根本法，是党和人民意志集中体现，是国家各项制度和法律法规总依据。<\/li>\n<li>法治思维包括法律至上、权力制约、公平正义、权利保障、程序正当。<\/li>\n<li>行使权利要目的正当、限度必要、方式合法、程序正当；自由不是不受法律约束。<\/li>\n<li>大学生要尊重法律权威、学习法律知识、养成守法习惯、提高用法能力。<\/li>\n<\/ol>"}, {"id": "tpl_4", "title": "模板4：价值观/文化建设/网络风尚类", "html": "<p><b>可定位：<\/b>社会主义核心价值观内容、特征、意义、践行。<\/p><ol>\n<li>社会主义核心价值观内容：富强民主文明和谐，自由平等公正法治，爱国敬业诚信友善。<\/li>\n<li>显著特征：先进性、人民性、真实性。<\/li>\n<li>意义：价值遵循、文化软实力要求、社会团结奋进最大公约数。<\/li>\n<li>大学生要扣好人生扣子，做到勤学、修德、明辨、笃实。<\/li>\n<\/ol>"}], "quickCards": [{"id": "q_1", "title": "人生观", "origHtml": "<p><b>人的本质：<\/b>一切社会关系的总和；社会属性是人的本质属性。<\/p><p><b>人生观：<\/b>人生目的、人生态度、人生价值；目的居核心地位。<\/p><p><b>价值评价：<\/b>客观规律、历史进步；贡献/尽力，物质/精神，社会/自身。<\/p><p><b>人生矛盾：<\/b>得失、苦乐、顺逆、生死、荣辱。<\/p><p><b>错误人生观：<\/b>拜金主义、享乐主义、极端个人主义。<\/p><p><b>出彩人生：<\/b>与历史同向、与祖国同行、与人民同在；实践中创造价值，奋斗中创造幸福。<\/p>", "hasRevision": false, "revSummary": "", "revisedHtml": "<p><b>人的本质：<\/b>一切社会关系的总和；社会属性是人的本质属性。<\/p><p><b>人生观：<\/b>人生目的、人生态度、人生价值；目的居核心地位。<\/p><p><b>价值评价：<\/b>客观规律、历史进步；贡献/尽力，物质/精神，社会/自身。<\/p><p><b>人生矛盾：<\/b>得失、苦乐、顺逆、生死、荣辱。<\/p><p><b>错误人生观：<\/b>拜金主义、享乐主义、极端个人主义。<\/p><p><b>出彩人生：<\/b>与历史同向、与祖国同行、与人民同在；实践中创造价值，奋斗中创造幸福。<\/p>"}, {"id": "q_2", "title": "理想信念", "origHtml": "<p><b>理想特征：<\/b>超越性、实践性、时代性。<\/p><p><b>信念特征：<\/b>执着性、支撑性、多样性。<\/p><p><b>理想信念作用：<\/b>昭示奋斗目标、催生前进动力、提供精神支柱、提高精神境界。<\/p><p><b>理想与现实：<\/b>对立统一；实现理想具有长期性、艰巨性、曲折性；艰苦奋斗是重要条件。<\/p><p><b>个人理想与社会理想：<\/b>个人理想以社会理想为指引，社会理想是个人理想的汇聚和升华。<\/p>", "hasRevision": false, "revSummary": "", "revisedHtml": "<p><b>理想特征：<\/b>超越性、实践性、时代性。<\/p><p><b>信念特征：<\/b>执着性、支撑性、多样性。<\/p><p><b>理想信念作用：<\/b>昭示奋斗目标、催生前进动力、提供精神支柱、提高精神境界。<\/p><p><b>理想与现实：<\/b>对立统一；实现理想具有长期性、艰巨性、曲折性；艰苦奋斗是重要条件。<\/p><p><b>个人理想与社会理想：<\/b>个人理想以社会理想为指引，社会理想是个人理想的汇聚和升华。<\/p>"}, {"id": "q_3", "title": "中国精神", "origHtml": "<p><b>中国精神：<\/b>伟大创造、伟大奋斗、伟大团结、伟大梦想。<\/p><p><b>中国精神伟力：<\/b>精神纽带、精神动力、精神支柱。<\/p><p><b>建党精神：<\/b>坚持真理/坚守理想，践行初心/担当使命，不怕牺牲/英勇斗争，对党忠诚/不负人民。<\/p><p><b>爱国主义内涵：<\/b>爱河山、爱同胞、爱文化、爱国家。<\/p><p><b>爱国主义本质：<\/b>坚持爱国、爱党、爱社会主义高度统一。<\/p><p><b>忠诚爱国者：<\/b>三统一、维护统一团结、传承历史文化、立足中国面向世界。<\/p>", "hasRevision": false, "revSummary": "", "revisedHtml": "<p><b>中国精神：<\/b>伟大创造、伟大奋斗、伟大团结、伟大梦想。<\/p><p><b>中国精神伟力：<\/b>精神纽带、精神动力、精神支柱。<\/p><p><b>建党精神：<\/b>坚持真理/坚守理想，践行初心/担当使命，不怕牺牲/英勇斗争，对党忠诚/不负人民。<\/p><p><b>爱国主义内涵：<\/b>爱河山、爱同胞、爱文化、爱国家。<\/p><p><b>爱国主义本质：<\/b>坚持爱国、爱党、爱社会主义高度统一。<\/p><p><b>忠诚爱国者：<\/b>三统一、维护统一团结、传承历史文化、立足中国面向世界。<\/p>"}, {"id": "q_4", "title": "价值观", "origHtml": "<p><b>核心价值观内容：<\/b>富强民主文明和谐；自由平等公正法治；爱国敬业诚信友善。<\/p><p><b>显著特征：<\/b>先进性、人民性、真实性。<\/p><p><b>重大意义：<\/b>价值遵循、文化软实力要求、最大公约数。<\/p><p><b>践行要求：<\/b>扣好人生扣子；勤学、修德、明辨、笃实。<\/p>", "hasRevision": true, "revSummary": "将基本内容第三层面明确标为“公民层面（非个人层面）”，并标注人民性是根本特性。", "revisedHtml": "<p><b>核心价值观内容：<\/b>富强民主文明和谐（国家）；自由平等公正法治（社会）；爱国敬业诚信友善（<ins><b>公民层面<\/b><\/ins>）。<\/p>\n<p><b>显著特征：<\/b>先进性、人民性<ins>（根本特性）<\/ins>、真实性<ins>（认清西方“普世价值”双重虚伪性，倡导全人类共同价值）<\/ins>。<\/p>\n<p><b>重大意义：<\/b>价值遵循、文化软实力要求、最大公约数。<\/p>\n<p><b>践行要求：<\/b>扣好人生扣子<ins>（由易到难、由近及远）<\/ins>；<ins>落细落小落实：<\/ins>勤学、修德、明辨、笃实。<\/p>"}, {"id": "q_5", "title": "道德", "origHtml": "<p><b>道德功能：<\/b>认识、规范、调节；另有激励、导向、教育。<\/p><p><b>社会主义道德：<\/b>核心是为人民服务，原则是集体主义。<\/p><p><b>传统美德：<\/b>重整体/责任奉献，推仁爱/以和为贵，重人伦/道德义务，求境界/理想人格，强修养/道德践履。<\/p><p><b>革命道德：<\/b>理想奋斗，全心为民，革命利益首位，树立社会新风，修身自律保持节操。<\/p><p><b>道德实践：<\/b>社会公德、职业道德、家庭美德、个人品德。<\/p>", "hasRevision": true, "revSummary": "补齐中国革命道德当代价值（四个有利于）与道德修养五法，避免速记漏大点。", "revisedHtml": "<p><b>道德功能：<\/b>认识、规范、调节；另有激励、导向、教育。<ins>反对“道德万能论”与“道德无用论”。<\/ins><\/p>\n<p><b>社会主义道德：<\/b>核心是为人民服务<ins>（含市场经济健康发展要求）<\/ins>，原则是集体主义。<\/p>\n<p><b>传统美德：<\/b>重整体/责任奉献，推仁爱/以和为贵，重人伦/道德义务，求境界/理想人格，强修养/道德践履；<ins>双创反复古论与虚无论<\/ins>。<\/p>\n<p><b>革命道德：<\/b>理想奋斗，全心为民，革命利益首位，树立社会新风，修身自律保持节操；<ins><b>当代价值<\/b>：四有利于（理想信念、核心价值观、正确道德观、良好风尚）<\/ins>。<\/p>\n<p><b>道德实践：<\/b>社会公德、职业道德（热情服务）、家庭美德（邻里互助）、个人品德；<ins>修养五法：学思并重、省察克治、慎独自律、知行合一、积善成德<\/ins>。<\/p>"}, {"id": "q_6", "title": "法治", "origHtml": "<p><b>法律运行：<\/b>制定、执行、适用、遵守。<\/p><p><b>法治体系：<\/b>法律规范、法治实施、法治监督、法治保障、党内法规。<\/p><p><b>宪法地位：<\/b>根本法、总依据、根本制度、总章程、法律体系核心。<\/p><p><b>宪法原则：<\/b>党的领导、人民当家作主、尊重和保障人权、社会主义法治、民主集中制。<\/p><p><b>法治思维：<\/b>法律至上、权力制约、公平正义、权利保障、程序正当。<\/p><p><b>正当行使权利：<\/b>目的正当、限度必要、方式合法、程序正当。<\/p><p><b>提升法治素养：<\/b>尊重法律权威、学习法律知识、养成守法习惯、提高用法能力。<\/p>", "hasRevision": true, "revSummary": "区分“法律运行四环节定位”与“十六字方针定位”，规范“方式法定性”，补齐司法不直接援引宪法要点。", "revisedHtml": "<p><b>法律运行：<\/b>制定<ins>（起始关键）<\/ins>、执行<ins>（重要环节）<\/ins>、适用<ins>（专门活动）<\/ins>、遵守<ins>（基本途径）<\/ins>。<ins><b>十六字方针：<\/b>科学立法（前提）、严格执法（关键）、公正司法（重点）、全民守法（基础）。<\/ins><\/p>\n<p><b>法治体系：<\/b>法律规范<ins>（前提）<\/ins>、法治实施<ins>（重点）<\/ins>、法治监督<ins>（保障）<\/ins>、法治保障<ins>（依托）<\/ins>、党内法规<ins>（本质要求）<\/ins>。<\/p>\n<p><b>宪法地位：<\/b>根本法、总依据、根本制度、总章程、法律体系核心<ins>（三最高；司法不直接援引因原则性需部门法具体化+解释监督属全国人大常委会，绝非“闲法”）<\/ins>。<\/p>\n<p><b>宪法原则：<\/b>党的领导、人民当家作主、尊重和保障人权、社会主义法治、民主集中制。<\/p>\n<p><b>法治思维：<\/b>法律至上、权力制约、公平正义、权利保障、程序正当。<\/p>\n<p><b>依法行使权利：<\/b>目的正当、限度必要、方式<ins><b>法定<\/b><\/ins>、程序正当。<\/p>\n<p><b>提升法治素养：<\/b>尊重法律权威、学习法律知识<ins>（参与三项法治实践）<\/ins>、养成守法习惯、提高用法能力<ins>（遇事找法/用法/靠法）<\/ins>。<\/p>"}]};
+
+(function () {
+  const STORAGE_KEY = 'sx_review_diff_mem_v1';
+  const state = {
+    view: 'reading',         // reading | flashcard | difflog
+    diffMode: 'both',        // both | revised | original
+    clozeMode: false,        // 独立挖空开关
+    expandedIds: {},         // 默认全部收起，点击才展开（记住已展开的题）
+    filter: 'all',           // all | S | A | B | revised | unmastered | bookmarked
+    chapterFilter: 'all',    // all | exam-notes | ch0..ch6 | templates | quick
+    search: '',
+    mastered: {},
+    bookmarked: {},
+    theme: 'light',
+    fontSize: 15,
+    // flashcard
+    deckType: 'all',
+    fcShuffled: false,
+    fcCloze: false,
+    fcQueue: [],
+    fcIndex: 0,
+    fcFlipped: false,
+    // timer
+    seconds: 0,
+    timerRunning: false,
+    timerHandle: null
+  };
+
+  const viewReading = document.getElementById('viewReading');
+  const viewFlashcard = document.getElementById('viewFlashcard');
+  const viewDifflog = document.getElementById('viewDifflog');
+  const navList = document.getElementById('navList');
+  const searchInput = document.getElementById('searchInput');
+  const btnToggleAllMask = document.getElementById('btnToggleAllMask');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+
+  function loadState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      if (saved.mastered) state.mastered = saved.mastered;
+      if (saved.bookmarked) state.bookmarked = saved.bookmarked;
+      if (saved.theme) state.theme = saved.theme;
+      if (saved.fontSize) state.fontSize = saved.fontSize;
+      if (saved.diffMode) state.diffMode = saved.diffMode;
+    } catch (e) {}
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        mastered: state.mastered,
+        bookmarked: state.bookmarked,
+        theme: state.theme,
+        fontSize: state.fontSize,
+        diffMode: state.diffMode
+      }));
+    } catch (e) {}
+  }
+
+  function applyThemeAndFont() {
+    document.documentElement.setAttribute('data-theme', state.theme);
+    document.documentElement.style.setProperty('--font-size', state.fontSize + 'px');
+    document.getElementById('btnTheme').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+  }
+
+  function syncDiffSegUI() {
+    document.querySelectorAll('#diffSeg .seg-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.diff === state.diffMode);
+    });
+  }
+
+  function hotBadgeHtml(hot) {
+    return `<span class="badge badge-${hot}">热度 ${hot}</span>`;
+  }
+
+  function revBadgeHtml(t) {
+    if (!t.hasRevision) {
+      return `<span class="badge badge-ok">✓ 原表述准确</span>`;
+    }
+    return t.revTags.map(tag => `<span class="badge badge-rev">✏️ ${tag}</span>`).join('');
+  }
+
+  function updateStats() {
+    const total = SITE_DATA.topics.length;
+    const done = SITE_DATA.topics.filter(t => state.mastered[t.id]).length;
+    const revCount = SITE_DATA.topics.filter(t => t.hasRevision).length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+
+    document.getElementById('progressPct').textContent = pct + '%';
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('statMastered').textContent = `已背熟 ${done} / ${total}`;
+    document.getElementById('statRevised').textContent = `含修正 ${revCount} / ${total} 题`;
+
+    renderNav();
+  }
+
+  function renderNav() {
+    const items = [];
+    items.push(`<button class="nav-item ${state.chapterFilter === 'all' && state.view === 'reading' ? 'active' : ''}" data-nav="all"><span>📚 全部提纲内容</span><span class="nav-pill">${SITE_DATA.topics.length}题</span></button>`);
+    items.push(`<button class="nav-item ${state.chapterFilter === 'exam-notes' && state.view === 'reading' ? 'active' : ''}" data-nav="exam-notes"><span>🧭 考试注意事项与考情</span><span class="nav-pill">+26春</span></button>`);
+    items.push(`<div class="nav-sep">核心知识点（绪论—第六章）</div>`);
+
+    SITE_DATA.chapters.forEach(ch => {
+      const list = SITE_DATA.topics.filter(t => t.chapterId === ch.id);
+      const done = list.filter(t => state.mastered[t.id]).length;
+      const allDone = done === list.length && list.length > 0;
+      const active = state.chapterFilter === ch.id && state.view === 'reading';
+      items.push(`
+        <button class="nav-item ${active ? 'active' : ''}" data-nav="${ch.id}">
+          <span>${ch.short}</span>
+          <span class="nav-pill ${allDone ? 'done' : ''}">${done}/${list.length}</span>
+        </button>
+      `);
+    });
+
+    items.push(`<div class="nav-sep">冲刺模板与速记</div>`);
+    items.push(`<button class="nav-item ${state.chapterFilter === 'templates' && state.view === 'reading' ? 'active' : ''}" data-nav="templates"><span>🧩 材料题快速模板</span><span class="nav-pill">${SITE_DATA.templates.length}套</span></button>`);
+    items.push(`<button class="nav-item ${state.chapterFilter === 'quick' && state.view === 'reading' ? 'active' : ''}" data-nav="quick"><span>⚡ 考前速记卡片</span><span class="nav-pill">${SITE_DATA.quickCards.length}块</span></button>`);
+
+    navList.innerHTML = items.join('');
+    navList.querySelectorAll('.nav-item').forEach(btn => {
+      btn.onclick = () => {
+        state.chapterFilter = btn.dataset.nav;
+        if (state.view !== 'reading') switchView('reading');
+        else renderReading();
+        renderNav();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        closeMobileSidebar();
+      };
+    });
+  }
+
+  function renderPaneContent(t, isRevised) {
+    const html = isRevised ? t.revisedHtml : t.origHtml;
+    let hints = '';
+    if (!isRevised) {
+      t.origExamHints.forEach(h => hints += `<div class="hint-box hint-exam">${h}</div>`);
+      t.origNormHints.forEach(h => hints += `<div class="hint-box hint-norm">${h}</div>`);
+    } else {
+      if (t.revisedHint) {
+        hints += `<div class="hint-box hint-norm">${t.revisedHint}</div>`;
+      } else {
+        t.origExamHints.forEach(h => hints += `<div class="hint-box hint-exam">${h}</div>`);
+        t.origNormHints.forEach(h => hints += `<div class="hint-box hint-norm">${h}</div>`);
+      }
+    }
+    return html + hints;
+  }
+
+  function renderTopicBodyHtml(t, diffMode, clozeOn) {
+    const clozeCls = clozeOn ? 'cloze-on' : '';
+    if (!t.hasRevision) {
+      return `
+        <div class="pane pane-same">
+          <div class="pane-head" style="background:var(--surface-2);color:var(--brand);border-bottom-color:var(--border);">
+            <span>✓ 原网页表述已与 2023 版教材及背诵资料一致（无需修改）</span>
+          </div>
+          <div class="pane-body ${clozeCls}">${renderPaneContent(t, false)}</div>
+        </div>
+      `;
+    }
+
+    const reasonBar = `
+      <div class="rev-reason">
+        <strong>修改说明：</strong><span>${t.revSummary}</span>
+      </div>
+    `;
+
+    if (diffMode === 'both') {
+      return `
+        ${reasonBar}
+        <div class="diff-grid">
+          <div class="pane pane-old">
+            <div class="pane-head">
+              <span>📄 改前 · 原网页表述（sx-review 原文）</span>
+            </div>
+            <div class="pane-body ${clozeCls}">${renderPaneContent(t, false)}</div>
+          </div>
+          <div class="pane pane-new">
+            <div class="pane-head">
+              <span>✅ 改后 · 参照背诵资料修正版（浅绿底为新增/修正）</span>
+            </div>
+            <div class="pane-body ${clozeCls}">${renderPaneContent(t, true)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    if (diffMode === 'revised') {
+      return `
+        ${reasonBar}
+        <div class="pane pane-new">
+          <div class="pane-head">
+            <span>✅ 改后 · 参照背诵资料修正版</span>
+          </div>
+          <div class="pane-body ${clozeCls}">${renderPaneContent(t, true)}</div>
+        </div>
+        <details class="peek-box">
+          <summary>👀 点击展开「改前 · 原网页表述」进行对照</summary>
+          <div class="pane pane-old">
+            <div class="pane-body ${clozeCls}">${renderPaneContent(t, false)}</div>
+          </div>
+        </details>
+      `;
+    }
+
+    // original mode
+    return `
+      <div class="pane pane-old">
+        <div class="pane-head">
+          <span>📄 改前 · 原网页表述（sx-review 原文）</span>
+        </div>
+        <div class="pane-body ${clozeCls}">${renderPaneContent(t, false)}</div>
+      </div>
+      <details class="peek-box">
+        <summary>👀 点击展开「改后 · 参照背诵资料修正版」及修改说明</summary>
+        ${reasonBar}
+        <div class="pane pane-new">
+          <div class="pane-body ${clozeCls}">${renderPaneContent(t, true)}</div>
+        </div>
+      </details>
+    `;
+  }
+
+  function renderExamNotesBlock() {
+    const en = SITE_DATA.examNotes;
+    const pastRows = en.pastExamRowsOrig.map(r =>
+      `<tr><td><b>${r.year}</b></td><td>${r.focus}</td></tr>`
+    ).join('') + (state.diffMode !== 'original'
+      ? `<tr class="row-added"><td><b>${en.pastExamRow2026.year}</b></td><td><ins>${en.pastExamRow2026.focus}</ins></td></tr>`
+      : '');
+
+    const hotRows = en.hotGradeRows.map(r =>
+      `<tr><td><span class="badge badge-${r.hot}">热度 ${r.hot}</span></td><td><b>${r.topic}</b></td><td>${r.reason}</td></tr>`
+    ).join('');
+
+    return `
+      <div class="chapter-banner" id="sec_exam-notes">
+        <h2>一、考试注意事项与近年考情速览</h2>
+        <span class="chapter-count">先看这一页</span>
+      </div>
+      <div class="rev-reason" style="margin-bottom:14px;">
+        <strong>总原则：</strong><span>${en.notice.replace(/^<b>总原则：<\/b>/, '')}</span>
+      </div>
+      <div class="info-grid">
+        ${en.cards.map(c => `<div class="info-card"><h3>${c.title}</h3>${c.html}</div>`).join('')}
+      </div>
+      <h3 style="color:var(--brand);margin:14px 0 6px;">近年试题指向速览 ${state.diffMode !== 'original' ? '<span class="badge badge-rev">✏️ 已增补 2026春</span>' : ''}</h3>
+      <table class="data-table">
+        <thead><tr><th style="width:125px;">年份</th><th>题目集中点</th></tr></thead>
+        <tbody>${pastRows}</tbody>
+      </table>
+      <h3 style="color:var(--brand);margin:14px 0 6px;">热门考点分级</h3>
+      <table class="data-table">
+        <thead><tr><th style="width:90px;">热度</th><th style="width:32%;">考点</th><th>原因</th></tr></thead>
+        <tbody>${hotRows}</tbody>
+      </table>
+    `;
+  }
+
+  function renderTemplatesBlock() {
+    const clozeCls = state.clozeMode ? 'cloze-on' : '';
+    return `
+      <div class="chapter-banner" id="sec_templates">
+        <h2>九、材料题快速模板</h2>
+        <span class="chapter-count">${SITE_DATA.templates.length} 套万能骨架</span>
+      </div>
+      <div class="info-grid">
+        ${SITE_DATA.templates.map(tpl => `
+          <div class="info-card ${clozeCls}">
+            <h3>${tpl.title}</h3>
+            <div class="pane-body" style="padding:4px 0 0;">${tpl.html}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  function renderQuickBlock() {
+    const clozeCls = state.clozeMode ? 'cloze-on' : '';
+    return `
+      <div class="chapter-banner" id="sec_quick">
+        <h2>十、考前速记卡片</h2>
+        <span class="chapter-count">最后15分钟扫盲</span>
+      </div>
+      <div class="quick-grid">
+        ${SITE_DATA.quickCards.map(qc => {
+          let inner = '';
+          if (!qc.hasRevision) {
+            inner = `<div class="pane-body ${clozeCls}" style="padding:4px 0 0;">${qc.origHtml}</div>`;
+          } else if (state.diffMode === 'both') {
+            inner = `
+              <div class="rev-reason" style="margin:6px 0 10px;"><strong>同步修正：</strong><span>${qc.revSummary}</span></div>
+              <div class="diff-grid single-col" style="gap:8px;">
+                <div class="pane pane-old">
+                  <div class="pane-head"><span>📄 改前 · 原网页速记</span></div>
+                  <div class="pane-body ${clozeCls}">${qc.origHtml}</div>
+                </div>
+                <div class="pane pane-new">
+                  <div class="pane-head"><span>✅ 改后 · 修正速记</span></div>
+                  <div class="pane-body ${clozeCls}">${qc.revisedHtml}</div>
+                </div>
+              </div>
+            `;
+          } else if (state.diffMode === 'revised') {
+            inner = `
+              <div class="pane pane-new">
+                <div class="pane-head"><span>✅ 改后 · 修正速记</span></div>
+                <div class="pane-body ${clozeCls}">${qc.revisedHtml}</div>
+              </div>
+              <details class="peek-box">
+                <summary>👀 查看改前原网页速记</summary>
+                <div class="pane-body ${clozeCls}">${qc.origHtml}</div>
+              </details>
+            `;
+          } else {
+            inner = `
+              <div class="pane-body ${clozeCls}" style="padding:4px 0 0;">${qc.origHtml}</div>
+              <details class="peek-box">
+                <summary>👀 查看修正后速记</summary>
+                <div class="pane-body ${clozeCls}">${qc.revisedHtml}</div>
+              </details>
+            `;
+          }
+          return `
+            <div class="info-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <h3 style="margin:0;">${qc.title}</h3>
+                ${qc.hasRevision ? '<span class="badge badge-rev">✏️ 已同步修正</span>' : '<span class="badge badge-ok">✓ 原表述准确</span>'}
+              </div>
+              ${inner}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  function getFilteredTopics() {
+    const q = state.search.trim().toLowerCase();
+    return SITE_DATA.topics.filter(t => {
+      if (state.chapterFilter.startsWith('ch') && t.chapterId !== state.chapterFilter) return false;
+      if (state.filter === 'S' && t.hot !== 'S') return false;
+      if (state.filter === 'A' && t.hot !== 'A') return false;
+      if (state.filter === 'B' && t.hot !== 'B') return false;
+      if (state.filter === 'revised' && !t.hasRevision) return false;
+      if (state.filter === 'unmastered' && state.mastered[t.id]) return false;
+      if (state.filter === 'bookmarked' && !state.bookmarked[t.id]) return false;
+      if (q) {
+        const hay = (t.title + ' ' + t.why + ' ' + t.origHtml + ' ' + t.revisedHtml + ' ' + t.revSummary).toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderReading() {
+    viewReading.classList.toggle('cloze-active', state.clozeMode);
+    const btnCloze = document.getElementById('btnClozeToggle');
+    if (btnCloze) {
+      btnCloze.classList.toggle('active', state.clozeMode);
+      btnCloze.textContent = state.clozeMode ? '🎭 挖空：开' : '🎭 挖空：关';
+    }
+    btnToggleAllMask.style.display = (state.view === 'reading' && state.clozeMode) ? 'inline-block' : 'none';
+    btnToggleAllMask.textContent = '👁 全揭晓';
+    btnToggleAllMask.dataset.revealed = '0';
+
+    const revTotal = SITE_DATA.topics.filter(t => t.hasRevision).length;
+    const termFixTotal = SITE_DATA.topics.filter(t => t.revTags.includes('术语纠偏') || t.revTags.includes('易混区分')).length;
+
+    let htmlParts = [];
+
+    // 顶部欢迎概览卡片（在全部页面且未搜索时显示）
+    if (state.chapterFilter === 'all' && !state.search.trim() && state.filter === 'all') {
+      htmlParts.push(`
+        <div class="hero">
+          <div class="hero-top">
+            <div>
+              <h1>思想道德与法治统考复习提纲 · 交互背书版</h1>
+              <p class="hero-desc">
+                原网页来源：<a href="${SITE_DATA.sourceUrl}" target="_blank" rel="noopener">${SITE_DATA.sourceTitle}</a>；
+                修正参照：<b>${SITE_DATA.refDocTitle}</b>。<br/>
+                <b>默认每题收起，先看题回想，点击任意题目展开</b>并同时查看「改前（原网页）」与「改后（修正版）」；也可点上方 <b>📂 全部展开 / 📁 全部收起 / 🎭 挖空自测</b> 一键切换。
+              </p>
+            </div>
+            <div class="group">
+              <button class="rate-btn rate-flip" id="heroGoDiff">📊 查看全部 ${revTotal} 处修正总览</button>
+            </div>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-pill">共收录 <b>${SITE_DATA.topics.length}</b> 个核心考点</div>
+            <div class="stat-pill">🔥 热度 S <b>${SITE_DATA.topics.filter(t => t.hot === 'S').length}</b> 题</div>
+            <div class="stat-pill">✏️ 术语纠偏/易混区分 <b>${termFixTotal}</b> 处</div>
+            <div class="stat-pill">➕ 采分点与真题补全 <b>${revTotal - termFixTotal}</b> 处</div>
+            <div class="stat-pill">✓ 原表述无需修改 <b>${SITE_DATA.topics.length - revTotal}</b> 题</div>
+          </div>
+        </div>
+      `);
+    }
+
+    // 单独查看特殊章节
+    if (state.chapterFilter === 'exam-notes') {
+      viewReading.innerHTML = htmlParts.join('') + renderExamNotesBlock();
+      bindHeroBtn();
+      return;
+    }
+    if (state.chapterFilter === 'templates') {
+      viewReading.innerHTML = htmlParts.join('') + renderTemplatesBlock();
+      bindHeroBtn();
+      return;
+    }
+    if (state.chapterFilter === 'quick') {
+      viewReading.innerHTML = htmlParts.join('') + renderQuickBlock();
+      bindHeroBtn();
+      return;
+    }
+
+    // 全部视图下，先展示考试注意事项（当无筛选且无搜索时折叠或置于顶部？给个简洁可展开块，主屏直接进核心考点更爽！）
+    if (state.chapterFilter === 'all' && state.filter === 'all' && !state.search.trim()) {
+      htmlParts.push(`
+        <details class="peek-box" style="margin:0 0 14px;background:var(--surface);padding:10px 14px;">
+          <summary style="color:var(--brand);font-size:14px;">🧭 展开查看：一、考试注意事项、2023秋—2026春真题指向与热度分级表</summary>
+          <div style="margin-top:10px;">${renderExamNotesBlock()}</div>
+        </details>
+      `);
+    }
+
+    const filtered = getFilteredTopics();
+    if (filtered.length === 0) {
+      viewReading.innerHTML = htmlParts.join('') + `<div class="empty-state"><h3>没有匹配的考点卡片</h3><p>试试清空搜索框或切换筛选条件。</p></div>`;
+      bindHeroBtn();
+      return;
+    }
+
+    const byChapter = new Map();
+    filtered.forEach(t => {
+      if (!byChapter.has(t.chapterId)) byChapter.set(t.chapterId, []);
+      byChapter.get(t.chapterId).push(t);
+    });
+
+    const frag = document.createDocumentFragment();
+    const wrapper = document.createElement('div');
+    wrapper.innerHTML = htmlParts.join('');
+    while (wrapper.firstChild) frag.appendChild(wrapper.firstChild);
+
+    SITE_DATA.chapters.forEach(ch => {
+      const list = byChapter.get(ch.id);
+      if (!list || list.length === 0) return;
+
+      const banner = document.createElement('div');
+      banner.className = 'chapter-banner';
+      banner.id = 'sec_' + ch.id;
+      const revInCh = list.filter(x => x.hasRevision).length;
+      banner.innerHTML = `<h2>${ch.title}</h2><span class="chapter-count">${list.length} 题（含修正 ${revInCh} 题）</span>`;
+      frag.appendChild(banner);
+
+      list.forEach((t) => {
+        const card = document.createElement('article');
+        const isDone = !!state.mastered[t.id];
+        const isBm = !!state.bookmarked[t.id];
+        const collapsed = !state.expandedIds[t.id];
+        card.className = `card hot-${t.hot} ${isDone ? 'mastered' : ''} ${collapsed ? 'collapsed' : ''}`;
+        card.id = 'card_' + t.id;
+        card.dataset.tid = t.id;
+
+        card.innerHTML = `
+          <div class="card-head">
+            <span class="card-chevron" aria-hidden="true">▸</span>
+            <div class="card-meta-wrap">
+              <div class="card-title-row">
+                <span class="card-title">${t.title}</span>
+                ${hotBadgeHtml(t.hot)}
+                ${revBadgeHtml(t)}
+              </div>
+              ${t.why ? `<div class="card-why">${t.why}</div>` : ''}
+            </div>
+            <div class="card-actions">
+              <button class="act-btn btn-fold">${collapsed ? '展开' : '收起'}</button>
+              <button class="act-btn btn-bm ${isBm ? 'active-star' : ''}">${isBm ? '★' : '☆'}</button>
+              <button class="act-btn btn-done ${isDone ? 'active-done' : ''}">${isDone ? '✓ 已背熟' : '○ 背熟'}</button>
+            </div>
+          </div>
+          <div class="card-body">
+            ${renderTopicBodyHtml(t, state.diffMode, state.clozeMode)}
+          </div>
+          <div class="card-foot">
+            <div class="group">
+              <button class="foot-btn btn-foot-fold">▲ 收起本题</button>
+              <button class="foot-btn btn-card-reveal">👁 揭晓本卡全部</button>
+              <button class="foot-btn btn-foot-bm ${isBm ? 'active-star' : ''}">${isBm ? '★ 已标难' : '☆ 标难'}</button>
+              <button class="foot-btn btn-foot-done ${isDone ? 'active-done' : ''}">${isDone ? '✓ 已背熟' : '○ 标记背熟'}</button>
+            </div>
+            <button class="foot-btn primary btn-foot-next">➡ 收起并看下一题</button>
+          </div>
+        `;
+
+        const head = card.querySelector('.card-head');
+        const btnFold = card.querySelector('.btn-fold');
+        const btnFootFold = card.querySelector('.btn-foot-fold');
+        const setCollapsed = (wantCollapsed) => {
+          card.classList.toggle('collapsed', wantCollapsed);
+          if (wantCollapsed) delete state.expandedIds[t.id];
+          else state.expandedIds[t.id] = true;
+          btnFold.textContent = wantCollapsed ? '展开' : '收起';
+        };
+        const toggleFold = () => setCollapsed(!card.classList.contains('collapsed'));
+        head.addEventListener('click', (e) => {
+          if (e.target.closest('.act-btn')) return;
+          toggleFold();
+        });
+        btnFold.addEventListener('click', (e) => { e.stopPropagation(); toggleFold(); });
+        btnFootFold.addEventListener('click', () => {
+          setCollapsed(true);
+          card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        const btnBm = card.querySelector('.btn-bm');
+        const btnFootBm = card.querySelector('.btn-foot-bm');
+        const toggleBookmark = (e) => {
+          if (e) e.stopPropagation();
+          if (state.bookmarked[t.id]) delete state.bookmarked[t.id];
+          else state.bookmarked[t.id] = true;
+          saveState();
+          const on = !!state.bookmarked[t.id];
+          btnBm.classList.toggle('active-star', on);
+          btnBm.textContent = on ? '★' : '☆';
+          btnFootBm.classList.toggle('active-star', on);
+          btnFootBm.textContent = on ? '★ 已标难' : '☆ 标难';
+          if (state.filter === 'bookmarked' && !on) renderReading();
+        };
+        btnBm.addEventListener('click', toggleBookmark);
+        btnFootBm.addEventListener('click', toggleBookmark);
+
+        const btnDone = card.querySelector('.btn-done');
+        const btnFootDone = card.querySelector('.btn-foot-done');
+        const toggleMastered = (e) => {
+          if (e) e.stopPropagation();
+          if (state.mastered[t.id]) delete state.mastered[t.id];
+          else state.mastered[t.id] = true;
+          saveState();
+          const on = !!state.mastered[t.id];
+          card.classList.toggle('mastered', on);
+          btnDone.classList.toggle('active-done', on);
+          btnDone.textContent = on ? '✓ 已背熟' : '○ 背熟';
+          btnFootDone.classList.toggle('active-done', on);
+          btnFootDone.textContent = on ? '✓ 已背熟' : '○ 标记背熟';
+          updateStats();
+          if (state.filter === 'unmastered' && on) renderReading();
+        };
+        btnDone.addEventListener('click', toggleMastered);
+        btnFootDone.addEventListener('click', toggleMastered);
+
+        const btnCardRev = card.querySelector('.btn-card-reveal');
+        btnCardRev.addEventListener('click', () => {
+          const targets = card.querySelectorAll('.cloze-on b, .cloze-on strong');
+          const anyHidden = Array.from(targets).some(s => !s.classList.contains('revealed'));
+          targets.forEach(s => s.classList.toggle('revealed', anyHidden));
+          btnCardRev.textContent = anyHidden ? '🙈 重遮本卡' : '👁 揭晓本卡全部';
+        });
+
+        const btnFootNext = card.querySelector('.btn-foot-next');
+        btnFootNext.addEventListener('click', () => {
+          setCollapsed(true);
+          const allCards = Array.from(viewReading.querySelectorAll('article.card'));
+          const idx = allCards.indexOf(card);
+          const nextCard = allCards[idx + 1];
+          if (nextCard) {
+            const nextTid = nextCard.dataset.tid;
+            nextCard.classList.remove('collapsed');
+            state.expandedIds[nextTid] = true;
+            const nf = nextCard.querySelector('.btn-fold');
+            if (nf) nf.textContent = '收起';
+            nextCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+
+        frag.appendChild(card);
+      });
+    });
+
+    // 全部视图底部附上模板与考前速记
+    if (state.chapterFilter === 'all' && state.filter === 'all' && !state.search.trim()) {
+      const tail = document.createElement('div');
+      tail.innerHTML = renderTemplatesBlock() + renderQuickBlock();
+      while (tail.firstChild) frag.appendChild(tail.firstChild);
+    }
+
+    viewReading.innerHTML = '';
+    viewReading.appendChild(frag);
+    bindHeroBtn();
+  }
+
+  function bindHeroBtn() {
+    const btn = document.getElementById('heroGoDiff');
+    if (btn) btn.onclick = () => switchView('difflog');
+  }
+
+  // ===== 视图3：修正总览清单 =====
+  function renderDifflog() {
+    const revTopics = SITE_DATA.topics.filter(t => t.hasRevision);
+    const termFixes = revTopics.filter(t => t.revTags.includes('术语纠偏') || t.revTags.includes('易混区分'));
+    const addFixes = revTopics.filter(t => !(t.revTags.includes('术语纠偏') || t.revTags.includes('易混区分')));
+
+    const makeRows = (list) => list.map(t => `
+      <tr>
+        <td>
+          <div style="font-weight:700;color:var(--text);">${t.title}</div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${t.chapterShort} · 热度 ${t.hot}</div>
+          <div style="margin-top:4px;">${revBadgeHtml(t)}</div>
+        </td>
+        <td style="color:var(--old-tag);background:var(--old-bg);">${t.beforeSnippet}</td>
+        <td style="color:var(--new-tag);background:var(--new-bg);">${t.afterSnippet}</td>
+        <td style="width:94px;text-align:center;">
+          <button class="mini-btn btn-jump" data-jump="${t.id}">定位查看 →</button>
+        </td>
+      </tr>
+    `).join('');
+
+    viewDifflog.innerHTML = `
+      <div class="hero">
+        <h1>📊 全站「改前 vs 改后」修正总览清单</h1>
+        <p class="hero-desc">
+          共对照检查原网页 <b>${SITE_DATA.topics.length}</b> 个核心考点、1张考情表与6张速记卡。其中 <b>${termFixes.length}</b> 处涉及<b>关键术语纠偏或易混概念区分</b>（强烈建议先看！），<b>${addFixes.length}</b> 处进行了<b>高频采分点与真题细目补全</b>，其余 <b>${SITE_DATA.topics.length - revTopics.length}</b> 题原表述已精准无误、原样保留。
+        </p>
+      </div>
+
+      <h3 style="color:var(--hot-s);margin:16px 0 8px;">一、关键术语纠偏与易混区分（${termFixes.length} 处 · 考场最易失分点）</h3>
+      <table class="data-table">
+        <thead><tr><th style="width:22%;">考点</th><th style="width:32%;">改前（原网页）</th><th style="width:34%;">改后（参照背诵资料）</th><th>操作</th></tr></thead>
+        <tbody>${makeRows(termFixes)}</tbody>
+      </table>
+
+      <h3 style="color:var(--brand);margin:20px 0 8px;">二、高频采分点与真题细目补全（${addFixes.length} 处）</h3>
+      <table class="data-table">
+        <thead><tr><th style="width:22%;">考点</th><th style="width:32%;">改前（原网页）</th><th style="width:34%;">改后（参照背诵资料）</th><th>操作</th></tr></thead>
+        <tbody>${makeRows(addFixes)}</tbody>
+      </table>
+
+      <h3 style="color:var(--brand);margin:20px 0 8px;">三、考情表与考前速记同步修订</h3>
+      <table class="data-table">
+        <thead><tr><th style="width:22%;">模块</th><th style="width:32%;">改前</th><th style="width:34%;">改后</th><th>操作</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>近年试题指向速览表</b></td>
+            <td style="background:var(--old-bg);">仅列至 2025秋</td>
+            <td style="background:var(--new-bg);">增补 <b>2026春</b> 统考高频指向</td>
+            <td style="text-align:center;"><button class="mini-btn" id="jumpExamNotes">去查看 →</button></td>
+          </tr>
+          ${SITE_DATA.quickCards.filter(q => q.hasRevision).map(q => `
+            <tr>
+              <td><b>考前速记 · ${q.title}</b></td>
+              <td style="background:var(--old-bg);">原网页对应速记卡片</td>
+              <td style="background:var(--new-bg);">${q.revSummary}</td>
+              <td style="text-align:center;"><button class="mini-btn btn-jump-quick">去查看 →</button></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+
+    viewDifflog.querySelectorAll('.btn-jump').forEach(btn => {
+      btn.onclick = () => {
+        const tid = btn.dataset.jump;
+        state.chapterFilter = 'all';
+        state.filter = 'all';
+        state.search = '';
+        searchInput.value = '';
+        state.diffMode = 'both';
+        syncDiffSegUI();
+        updateFilterChips();
+        switchView('reading');
+        setTimeout(() => {
+          const el = document.getElementById('card_' + tid);
+          if (el) {
+            state.expandedIds[tid] = true;
+            el.classList.remove('collapsed');
+            const fBtn = el.querySelector('.btn-fold');
+            if (fBtn) fBtn.textContent = '收起';
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.style.boxShadow = '0 0 0 3px var(--brand-accent)';
+            setTimeout(() => el.style.boxShadow = '', 1600);
+          }
+        }, 60);
+      };
+    });
+
+    const jExam = document.getElementById('jumpExamNotes');
+    if (jExam) jExam.onclick = () => { state.chapterFilter = 'exam-notes'; switchView('reading'); };
+    viewDifflog.querySelectorAll('.btn-jump-quick').forEach(b => {
+      b.onclick = () => { state.chapterFilter = 'quick'; switchView('reading'); };
+    });
+  }
+
+  // ===== 视图2：闪卡抽背 =====
+  function buildFlashDeck() {
+    let list = [];
+    if (state.deckType === 'all') {
+      list = SITE_DATA.topics.slice();
+    } else if (state.deckType === 'S') {
+      list = SITE_DATA.topics.filter(t => t.hot === 'S');
+    } else if (state.deckType === 'revised') {
+      list = SITE_DATA.topics.filter(t => t.hasRevision);
+    } else if (state.deckType === 'unmastered') {
+      list = SITE_DATA.topics.filter(t => !state.mastered[t.id]);
+    } else if (state.deckType === 'bookmarked') {
+      list = SITE_DATA.topics.filter(t => state.bookmarked[t.id]);
+    } else if (state.deckType === 'quick') {
+      list = SITE_DATA.quickCards.map(qc => ({
+        id: qc.id,
+        isQuick: true,
+        chapterShort: '考前速记',
+        title: `考前速记 · ${qc.title}`,
+        hot: 'S',
+        why: '最后15分钟全章高频关键词快背',
+        hasRevision: qc.hasRevision,
+        revTags: qc.hasRevision ? ['已同步修正'] : [],
+        revSummary: qc.revSummary,
+        origHtml: qc.origHtml,
+        revisedHtml: qc.revisedHtml,
+        origExamHints: [],
+        origNormHints: [],
+        revisedHint: ''
+      }));
+    }
+
+    if (state.fcShuffled) {
+      list = list.slice();
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [list[i], list[j]] = [list[j], list[i]];
+      }
+    }
+    state.fcQueue = list;
+    state.fcIndex = 0;
+    state.fcFlipped = false;
+    renderFlashcard();
+  }
+
+  function renderFlashcard() {
+    const container = document.getElementById('fcContainer');
+    const counter = document.getElementById('fcCounter');
+    const total = state.fcQueue.length;
+    if (total === 0) {
+      counter.textContent = '0 / 0';
+      container.innerHTML = `<div class="empty-state"><h3>🎉 当前卡组已全部清空！</h3><p>切换上方其他卡组继续抽背，或开启随机乱序再巩固一遍。</p></div>`;
+      return;
+    }
+    if (state.fcIndex >= total) state.fcIndex = 0;
+    if (state.fcIndex < 0) state.fcIndex = total - 1;
+
+    const c = state.fcQueue[state.fcIndex];
+    counter.textContent = `${state.fcIndex + 1} / ${total}`;
+    const isDone = !!state.mastered[c.id];
+    const isBm = !!state.bookmarked[c.id];
+
+    container.innerHTML = `
+      <div class="flashcard ${state.fcFlipped ? 'flipped' : ''}">
+        <div class="fc-top">
+          <div class="fc-path">${c.chapterShort}</div>
+          <div class="group">
+            ${hotBadgeHtml(c.hot)}
+            ${revBadgeHtml(c)}
+            ${isDone ? '<span class="badge badge-ok">✓ 已背熟</span>' : ''}
+            ${isBm ? '<span class="badge badge-A">★ 难点</span>' : ''}
+          </div>
+        </div>
+        <div class="fc-stage" id="fcStage">
+          <div class="fc-prompt">${c.title}</div>
+          ${c.why ? `<div class="fc-why">${c.why}</div>` : ''}
+          <div class="fc-hint">先在脑中默背采分点，点击此处或按 <kbd>Space</kbd> 翻转对照答案（当前背面模式跟随顶部「改前/改后」开关）</div>
+          <div class="fc-answer">
+            ${renderTopicBodyHtml(c, state.diffMode, state.fcCloze)}
+          </div>
+        </div>
+        <div class="fc-bottom">
+          <div class="group">
+            <button class="rate-btn" id="fcPrev">← 上一张</button>
+            <button class="rate-btn" id="fcNext">下一张 →</button>
+          </div>
+          <div class="group">
+            ${!state.fcFlipped
+              ? `<button class="rate-btn rate-flip" id="fcFlipBtn">翻转看答案 (Space)</button>`
+              : `
+                <button class="rate-btn rate-again" id="fcRate1">🔴 没记住 (1)</button>
+                <button class="rate-btn rate-hard" id="fcRate2">🟡 模糊·标难 (2)</button>
+                <button class="rate-btn rate-good" id="fcRate3">🟢 已背熟 (3)</button>
+              `
+            }
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('fcStage').addEventListener('click', () => {
+      if (!state.fcFlipped) { state.fcFlipped = true; renderFlashcard(); }
+    });
+    const flipBtn = document.getElementById('fcFlipBtn');
+    if (flipBtn) flipBtn.onclick = () => { state.fcFlipped = true; renderFlashcard(); };
+    document.getElementById('fcPrev').onclick = () => { state.fcIndex--; state.fcFlipped = false; renderFlashcard(); };
+    document.getElementById('fcNext').onclick = () => { state.fcIndex++; state.fcFlipped = false; renderFlashcard(); };
+
+    const r1 = document.getElementById('fcRate1');
+    const r2 = document.getElementById('fcRate2');
+    const r3 = document.getElementById('fcRate3');
+    if (r1) r1.onclick = () => rateFlashcard(1);
+    if (r2) r2.onclick = () => rateFlashcard(2);
+    if (r3) r3.onclick = () => rateFlashcard(3);
+  }
+
+  function rateFlashcard(level) {
+    const c = state.fcQueue[state.fcIndex];
+    if (!c) return;
+    if (level === 1) {
+      delete state.mastered[c.id];
+      const pos = Math.min(state.fcIndex + 4, state.fcQueue.length);
+      state.fcQueue.splice(pos, 0, c);
+      state.fcIndex++;
+    } else if (level === 2) {
+      state.bookmarked[c.id] = true;
+      state.fcIndex++;
+    } else if (level === 3) {
+      if (!c.isQuick) state.mastered[c.id] = true;
+      state.fcIndex++;
+    }
+    saveState();
+    updateStats();
+    state.fcFlipped = false;
+    renderFlashcard();
+  }
+
+  // ===== 视图切换与事件绑定 =====
+  function switchView(view) {
+    state.view = view;
+    document.querySelectorAll('#viewSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+    viewReading.classList.toggle('active', view === 'reading');
+    viewFlashcard.classList.toggle('active', view === 'flashcard');
+    viewDifflog.classList.toggle('active', view === 'difflog');
+    const isReading = view === 'reading';
+    document.getElementById('readingControlRow').style.display = isReading ? '' : 'none';
+    document.getElementById('btnExpandAll').style.display = isReading ? '' : 'none';
+    document.getElementById('btnCollapseAll').style.display = isReading ? '' : 'none';
+    document.getElementById('btnClozeToggle').style.display = isReading ? '' : 'none';
+    document.getElementById('mobileFilterToggle').style.display = isReading ? '' : 'none';
+    btnToggleAllMask.style.display = (isReading && state.clozeMode) ? 'inline-block' : 'none';
+    document.getElementById('diffSeg').style.display = view === 'difflog' ? 'none' : 'inline-flex';
+
+    if (view === 'reading') renderReading();
+    else if (view === 'flashcard') buildFlashDeck();
+    else if (view === 'difflog') renderDifflog();
+    renderNav();
+  }
+
+  function updateFilterChips() {
+    document.querySelectorAll('#filterChips .chip').forEach(ch => {
+      ch.classList.toggle('active', ch.dataset.filter === state.filter);
+    });
+  }
+
+  // 点击单个挖空遮罩揭晓/重遮
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('.cloze-on b, .cloze-on strong');
+    if (el) {
+      e.stopPropagation();
+      el.classList.toggle('revealed');
+    }
+  });
+
+  document.querySelectorAll('#viewSeg .seg-btn').forEach(btn => {
+    btn.onclick = () => switchView(btn.dataset.view);
+  });
+
+  document.querySelectorAll('#diffSeg .seg-btn').forEach(btn => {
+    btn.onclick = () => {
+      state.diffMode = btn.dataset.diff;
+      saveState();
+      syncDiffSegUI();
+      if (state.view === 'reading') renderReading();
+      else if (state.view === 'flashcard') renderFlashcard();
+    };
+  });
+
+  document.getElementById('btnExpandAll').onclick = () => {
+    getFilteredTopics().forEach(t => { state.expandedIds[t.id] = true; });
+    renderReading();
+  };
+
+  document.getElementById('btnCollapseAll').onclick = () => {
+    state.expandedIds = {};
+    renderReading();
+  };
+
+  document.getElementById('btnClozeToggle').onclick = () => {
+    state.clozeMode = !state.clozeMode;
+    renderReading();
+  };
+
+  const mobileFilterToggle = document.getElementById('mobileFilterToggle');
+  if (mobileFilterToggle) {
+    mobileFilterToggle.onclick = () => {
+      const row = document.getElementById('readingControlRow');
+      const open = row.classList.toggle('open');
+      mobileFilterToggle.classList.toggle('active', open);
+    };
+  }
+
+  btnToggleAllMask.onclick = () => {
+    const revealNow = btnToggleAllMask.dataset.revealed !== '1';
+    document.querySelectorAll('#viewReading .cloze-on b, #viewReading .cloze-on strong').forEach(s => {
+      s.classList.toggle('revealed', revealNow);
+    });
+    btnToggleAllMask.dataset.revealed = revealNow ? '1' : '0';
+    btnToggleAllMask.textContent = revealNow ? '🙈 全部重遮' : '👁 全部揭晓';
+  };
+
+  document.querySelectorAll('#filterChips .chip').forEach(ch => {
+    ch.onclick = () => {
+      state.filter = ch.dataset.filter;
+      if (['exam-notes', 'templates', 'quick'].includes(state.chapterFilter)) {
+        state.chapterFilter = 'all';
+      }
+      updateFilterChips();
+      renderReading();
+      renderNav();
+    };
+  });
+
+  document.querySelectorAll('#deckChips .chip').forEach(ch => {
+    ch.onclick = () => {
+      state.deckType = ch.dataset.deck;
+      document.querySelectorAll('#deckChips .chip').forEach(x => x.classList.toggle('active', x === ch));
+      buildFlashDeck();
+    };
+  });
+
+  document.getElementById('btnShuffle').onclick = () => {
+    state.fcShuffled = !state.fcShuffled;
+    document.getElementById('btnShuffle').textContent = state.fcShuffled ? '🔀 乱序：开' : '🔀 随机乱序';
+    buildFlashDeck();
+  };
+
+  document.getElementById('btnFcCloze').onclick = () => {
+    state.fcCloze = !state.fcCloze;
+    document.getElementById('btnFcCloze').textContent = state.fcCloze ? '挖空背面：开' : '挖空背面：关';
+    renderFlashcard();
+  };
+
+  searchInput.addEventListener('input', () => {
+    state.search = searchInput.value;
+    if (['exam-notes', 'templates', 'quick'].includes(state.chapterFilter)) {
+      state.chapterFilter = 'all';
+    }
+    if (state.view !== 'reading') switchView('reading');
+    else renderReading();
+  });
+  document.getElementById('searchClear').onclick = () => {
+    searchInput.value = '';
+    state.search = '';
+    renderReading();
+    searchInput.focus();
+  };
+
+  document.getElementById('btnTheme').onclick = () => {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    applyThemeAndFont();
+    saveState();
+  };
+  document.getElementById('btnFontUp').onclick = () => {
+    state.fontSize = Math.min(20, state.fontSize + 1);
+    applyThemeAndFont();
+    saveState();
+  };
+  document.getElementById('btnFontDown').onclick = () => {
+    state.fontSize = Math.max(12, state.fontSize - 1);
+    applyThemeAndFont();
+    saveState();
+  };
+  document.getElementById('btnBackTop').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.getElementById('btnResetProgress').onclick = () => {
+    if (!confirm('确定清空所有“已背熟”与“难点收藏”记录吗？')) return;
+    state.mastered = {};
+    state.bookmarked = {};
+    saveState();
+    updateStats();
+    if (state.view === 'reading') renderReading();
+    else if (state.view === 'flashcard') buildFlashDeck();
+  };
+
+  function closeMobileSidebar() {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('show');
+  }
+  document.getElementById('menuToggle').onclick = () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('show');
+  };
+  overlay.onclick = closeMobileSidebar;
+
+  function formatTime(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    return `${m}:${s}`;
+  }
+  document.getElementById('timerToggle').onclick = () => {
+    const btn = document.getElementById('timerToggle');
+    if (state.timerRunning) {
+      clearInterval(state.timerHandle);
+      state.timerRunning = false;
+      btn.textContent = '继续';
+    } else {
+      state.timerRunning = true;
+      btn.textContent = '暂停';
+      state.timerHandle = setInterval(() => {
+        state.seconds++;
+        document.getElementById('timerDisplay').textContent = formatTime(state.seconds);
+      }, 1000);
+    }
+  };
+  document.getElementById('timerReset').onclick = () => {
+    clearInterval(state.timerHandle);
+    state.timerRunning = false;
+    state.seconds = 0;
+    document.getElementById('timerDisplay').textContent = '00:00';
+    document.getElementById('timerToggle').textContent = '开始';
+  };
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+      if (e.key === 'Escape') e.target.blur();
+      return;
+    }
+    if (e.key === '/') {
+      e.preventDefault();
+      searchInput.focus();
+      return;
+    }
+    if (state.view === 'flashcard' && state.fcQueue.length > 0) {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        state.fcFlipped = !state.fcFlipped;
+        renderFlashcard();
+      } else if (e.key === 'ArrowRight') {
+        state.fcIndex++; state.fcFlipped = false; renderFlashcard();
+      } else if (e.key === 'ArrowLeft') {
+        state.fcIndex--; state.fcFlipped = false; renderFlashcard();
+      } else if (state.fcFlipped && e.key === '1') {
+        rateFlashcard(1);
+      } else if (state.fcFlipped && e.key === '2') {
+        rateFlashcard(2);
+      } else if (state.fcFlipped && e.key === '3') {
+        rateFlashcard(3);
+      }
+    }
+  });
+
+  // Init
+  loadState();
+  applyThemeAndFont();
+  syncDiffSegUI();
+  updateStats();
+  renderReading();
+})();
+</script>
+</body>
+</html>
